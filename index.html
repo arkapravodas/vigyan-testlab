@@ -666,44 +666,51 @@
 
     <section id="loginPage" class="page active">
         <div class="login-wrap">
-            <form class="login-card" id="loginForm">
+            <div class="login-card" id="portalChooser">
+                <h2 style="text-align:center">Welcome to Vigyan TestLab</h2>
+                <p style="text-align:center;color:#667;margin-bottom:24px">Choose your secure access portal</p>
+                <button class="primary" type="button" id="studentPortalBtn">🎓 STUDENT PORTAL</button>
+                <button class="primary" type="button" id="adminPortalBtn" style="margin-top:14px;background:#5b269a">🔐 ADMINISTRATOR PORTAL</button>
+            </div>
 
+            <form class="login-card" id="loginForm" style="display:none">
+                <button type="button" id="backToPortals" style="border:0;background:none;color:#287db4;font-weight:bold;margin-bottom:14px">← Back to portal selection</button>
                 <h2 id="authHeading">Student Login</h2>
-
                 <div class="field" id="nameField" style="display:none">
                     <label>Full Name</label>
-                    <input id="fullName" type="text"
-                           placeholder="Enter your full name">
+                    <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
                 </div>
-
                 <div class="field">
                     <label>Email Address</label>
-                    <input id="email" type="email"
-                           placeholder="Enter registered email" required>
+                    <input id="email" type="email" placeholder="Enter registered email" autocomplete="username" required>
                 </div>
-
                 <div class="field">
                     <label>Password</label>
-                    <input id="password" type="password"
-                           placeholder="Enter password" minlength="8" required>
+                    <input id="password" type="password" placeholder="Enter password" minlength="8" autocomplete="current-password" required>
                 </div>
-
-                <button class="primary" type="submit" id="authButton">
-                    LOGIN
-                </button>
-
-                <p id="authMessage" class="login-hint"
-                   role="status" aria-live="polite"></p>
-
-                <p style="text-align:center;margin-top:20px">
+                <button class="primary" type="submit" id="authButton">LOGIN</button>
+                <p id="authMessage" class="login-hint" role="status" aria-live="polite"></p>
+                <div id="authRecoveryActions" style="text-align:center;margin-top:12px">
+                    <button type="button" id="forgotPassword" style="border:0;background:none;color:#287db4;font-weight:bold">Forgot password?</button>
+                    <span id="recoveryDivider"> | </span>
+                    <button type="button" id="resendVerification" style="border:0;background:none;color:#287db4;font-weight:bold">Resend verification email</button>
+                </div>
+                <p id="authSwitchRow" style="text-align:center;margin-top:20px">
                     <span id="authSwitchText">New student?</span>
-                    <button type="button" id="toggleAuth"
-                            style="border:0;background:none;color:#287db4;font-weight:bold">
-                        Create Account
-                    </button>
+                    <button type="button" id="toggleAuth" style="border:0;background:none;color:#287db4;font-weight:bold">Create Account</button>
                 </p>
-
             </form>
+        </div>
+    </section>
+
+    <section id="adminPage" class="page">
+        <div class="login-wrap">
+            <div class="login-card">
+                <h2>Administrator Portal</h2>
+                <p id="adminWelcome">Administrator authentication successful.</p>
+                <p style="color:#667;line-height:1.6">You are signed in with an administrator-authorized account. Administrative tools can be added here without exposing them to student accounts.</p>
+                <button class="primary" type="button" id="adminSignOut">SIGN OUT</button>
+            </div>
         </div>
     </section>
 
@@ -782,6 +789,7 @@
         function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')}
 
 let authMode = "login";
+let portalMode = "student";
 
 function showAuthMessage(message, isError = false) {
   const el = $("authMessage");
@@ -789,97 +797,143 @@ function showAuthMessage(message, isError = false) {
   el.style.color = isError ? "#c0392b" : "#258044";
 }
 
+function choosePortal(mode) {
+  portalMode = mode;
+  authMode = "login";
+  $("portalChooser").style.display = "none";
+  $("loginForm").style.display = "block";
+  $("authHeading").textContent = mode === "student" ? "Student Login" : "Administrator Login";
+  $("authButton").textContent = "LOGIN";
+  $("nameField").style.display = "none";
+  $("fullName").required = false;
+  $("authSwitchRow").style.display = mode === "student" ? "block" : "none";
+  $("authRecoveryActions").style.display = "block";
+  $("toggleAuth").textContent = "Create Account";
+  $("authSwitchText").textContent = "New student?";
+  $("recoveryDivider").style.display = "inline";
+  showAuthMessage("");
+}
+
+$("studentPortalBtn").addEventListener("click", () => choosePortal("student"));
+$("adminPortalBtn").addEventListener("click", () => choosePortal("admin"));
+$("backToPortals").addEventListener("click", () => {
+  $("loginForm").reset();
+  $("loginForm").style.display = "none";
+  $("portalChooser").style.display = "block";
+  showAuthMessage("");
+});
+
 $("toggleAuth").addEventListener("click", () => {
+  if (portalMode !== "student") return;
   authMode = authMode === "login" ? "signup" : "login";
-
-  $("authHeading").textContent =
-    authMode === "login" ? "Student Login" : "Student Registration";
-
-  $("authButton").textContent =
-    authMode === "login" ? "LOGIN" : "CREATE ACCOUNT";
-
-  $("nameField").style.display =
-    authMode === "signup" ? "block" : "none";
-
+  $("authHeading").textContent = authMode === "login" ? "Student Login" : "Student Registration";
+  $("authButton").textContent = authMode === "login" ? "LOGIN" : "CREATE ACCOUNT";
+  $("nameField").style.display = authMode === "signup" ? "block" : "none";
   $("fullName").required = authMode === "signup";
-
-  $("authSwitchText").textContent =
-    authMode === "login" ? "New student?" : "Already registered?";
-
-  $("toggleAuth").textContent =
-    authMode === "login" ? "Create Account" : "Login";
-
+  $("authSwitchText").textContent = authMode === "login" ? "New student?" : "Already registered?";
+  $("toggleAuth").textContent = authMode === "login" ? "Create Account" : "Login";
+  $("authRecoveryActions").style.display = authMode === "login" ? "block" : "none";
   showAuthMessage("");
 });
 
 $("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-
   const email = $("email").value.trim();
   const password = $("password").value;
   const fullName = $("fullName").value.trim();
-
   const button = $("authButton");
   button.disabled = true;
   button.textContent = "PLEASE WAIT...";
 
   try {
-    if (authMode === "signup") {
+    if (authMode === "signup" && portalMode === "student") {
+      if (!fullName) throw new Error("Please enter your full name.");
+      if (password.length < 8) throw new Error("Password must contain at least 8 characters.");
 
-      if (!fullName) {
-        throw new Error("Please enter your full name.");
-      }
-
-      if (password.length < 8) {
-        throw new Error("Password must contain at least 8 characters.");
-      }
-
-      const { data, error } =
-        await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName
-            }
-          }
-        });
-
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: window.location.origin
+        }
+      });
       if (error) throw error;
 
       if (!data.session) {
-        showAuthMessage(
-          "Registration successful! Please verify your email, then log in."
-        );
+        showAuthMessage("Registration received. Check your inbox (and spam folder) and click the Supabase verification link before logging in. If the email does not arrive, use “Resend verification email”.");
+        $("email").value = email;
+        $("password").value = "";
         return;
       }
-
       enterExamination(fullName);
-
-    } else {
-
-      const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-
-      if (error) throw error;
-
-      const name =
-        data.user.user_metadata?.full_name || email;
-
-      enterExamination(name);
+      return;
     }
 
-  } catch (error) {
-    showAuthMessage(error.message, true);
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) {
+      const msg = (error.message || "").toLowerCase();
+      if (msg.includes("email not confirmed") || msg.includes("email not verified")) {
+        throw new Error("Your email address is not verified yet. Check your inbox or click “Resend verification email” below.");
+      }
+      throw error;
+    }
 
+    const user = data.user;
+    if (portalMode === "admin") {
+      const roles = user.app_metadata?.roles || [];
+      const isAdmin = user.app_metadata?.role === "admin" || roles.includes("admin");
+      if (!isAdmin) {
+        await supabaseClient.auth.signOut();
+        throw new Error("Access denied. This account is not authorized as an administrator. Contact the site administrator.");
+      }
+      $("adminWelcome").textContent = "Signed in as " + (user.email || "administrator");
+      showPage("adminPage");
+    } else {
+      const name = user.user_metadata?.full_name || email;
+      enterExamination(name);
+    }
+  } catch (error) {
+    showAuthMessage(error.message || "Authentication failed. Please try again.", true);
   } finally {
     button.disabled = false;
-    button.textContent =
-      authMode === "login" ? "LOGIN" : "CREATE ACCOUNT";
+    button.textContent = authMode === "login" ? "LOGIN" : "CREATE ACCOUNT";
   }
+});
+
+$("resendVerification").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) return showAuthMessage("Enter your email address first.", true);
+  try {
+    const { error } = await supabaseClient.auth.resend({ type: "signup", email });
+    if (error) throw error;
+    showAuthMessage("If this address has a pending registration, a new verification email has been sent. Check your inbox and spam folder.");
+  } catch (error) {
+    showAuthMessage(error.message || "Could not resend the verification email.", true);
+  }
+});
+
+$("forgotPassword").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) return showAuthMessage("Enter your registered email address first.", true);
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
+    if (error) throw error;
+    showAuthMessage("If an account exists for this email, a password-reset link has been sent. Check your inbox.");
+  } catch (error) {
+    showAuthMessage(error.message || "Could not send the password-reset email.", true);
+  }
+});
+
+$("adminSignOut").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  showPage("loginPage");
+  $("adminWelcome").textContent = "Administrator authentication successful.";
+  $("loginForm").style.display = "none";
+  $("portalChooser").style.display = "block";
+  $("loginForm").reset();
 });
 
 function enterExamination(name) {
