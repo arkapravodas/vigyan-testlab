@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigyan TestLab | CSIR & DBT Life Sciences Mock Test</title>
+<style>
+:root{--navy:#123e68;--blue:#287db4;--orange:#e88b22;--green:#58b65b;--red:#df4b20;--purple:#5b269a;--ink:#303943;--muted:#6c7782;--line:#d9dee4;--bg:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eef1f4}button,input{font:inherit}button{cursor:pointer}
+.topbar{min-height:108px;background:linear-gradient(115deg,#fff,#f3f4f5);border-bottom:4px solid #d7b45e;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;gap:20px}
+.brand{display:flex;align-items:center;gap:14px}.brandmark{width:72px;height:72px;border:3px solid #555;border-radius:5px;display:grid;place-items:center;background:#fff;color:#555;font-size:35px}.brand h1{font-size:21px;letter-spacing:1px;color:var(--navy);margin:0}.brand p{margin:5px 0 0;color:#777;font-size:12px;letter-spacing:1.5px}.topright{text-align:right;font-size:13px;color:#555}.pill{display:inline-block;padding:8px 13px;border-radius:20px;background:#5c4ab1;color:#fff;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.login-wrap{min-height:calc(100vh - 108px);background:linear-gradient(120deg,rgba(11,54,95,.97),rgba(22,83,135,.94)),repeating-linear-gradient(45deg,#173e62,#173e62 2px,#214b70 2px,#214b70 20px);display:grid;place-items:center;padding:35px 16px}
+.login-card{width:min(540px,95vw);background:rgba(255,255,255,.96);padding:38px 32px 32px;box-shadow:0 12px 35px #092d4c66;border-radius:2px}.login-card h2{font-size:27px;margin:0 0 28px;color:#333;border-bottom:1px solid #ddd;padding-bottom:17px}.field{margin:18px 0}.field label{display:block;margin-bottom:10px;color:#555}.field input{width:100%;padding:15px 17px;border:1px solid #c8c8c8;background:#f6f6f6;font-size:17px;outline-color:var(--blue)}.primary{border:0;background:#367eae;color:white;padding:15px 20px;font-weight:bold;letter-spacing:1px;width:100%;font-size:18px}.login-hint{text-align:center;color:var(--orange);font-weight:bold;margin:14px 0 0}
+.instructions{max-width:1200px;margin:28px auto;background:white;padding:34px 42px;box-shadow:0 2px 12px #0000000c}.instructions h2{text-align:center;margin:0 0 26px;font-size:25px}.instructions h3{text-decoration:underline;margin:20px 0 10px}.instructions p,.instructions li{line-height:1.7}.instructions ol{padding-left:28px}.proceed{display:block;margin:28px auto 0;max-width:500px;background:var(--green);border:0;color:#fff;padding:14px 30px;font-weight:bold;letter-spacing:1px;font-size:18px}.examhead{background:#f9fafb;border-bottom:1px solid #ccc;padding:10px 3%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.candidate{display:flex;gap:14px;align-items:center}.avatar{width:64px;height:64px;border:2px solid #777;display:grid;place-items:center;font-size:35px;color:#555}.candidate strong{color:var(--orange)}.timer{background:#078fc4;color:white;border-radius:20px;padding:6px 15px;font-weight:bold;font-variant-numeric:tabular-nums}
+.examlayout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:20px 3%;max-width:1600px;margin:auto}.question-panel,.sidepanel{background:#fff;border:1px solid #e1e4e7}.question-panel{padding:22px 24px;min-height:570px}.qtop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #555;padding-bottom:14px;gap:10px}.qtop h2{font-size:22px;margin:0}.section-tag{color:var(--navy);font-weight:bold;background:#eaf2f8;padding:8px 12px;border-radius:3px}.qbody{min-height:300px;padding:20px 0}.qnumber{font-weight:bold;margin-bottom:16px}.qtext{font-size:18px;line-height:1.6;white-space:pre-wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px}.option{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1px solid transparent;border-radius:4px;line-height:1.45}.option:hover{background:#f5f8fb}.option input{accent-color:var(--blue);margin-top:3px}.option.selected{background:#eaf4fb;border-color:#6aa5cf}.option.disabled{opacity:.45;cursor:not-allowed}.capnotice{display:none;background:#fff4e8;color:#9a5311;padding:10px 13px;margin-top:20px;border-left:4px solid var(--orange);font-size:14px}.capnotice.show{display:block}
+.qactions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #ddd;padding-top:17px}.action{border:0;padding:12px 16px;font-weight:bold;letter-spacing:.4px}.save{background:var(--green);color:white}.clear{background:#f5f5f5;border:1px solid #ccc}.review{background:#e5a33e;color:white}.marknext{background:#327eae;color:white}.navrow{display:flex;justify-content:space-between;margin-top:20px;background:#f6f6f6;padding:12px}.navrow button{border:1px solid #ccc;background:#fff;padding:11px 18px;font-weight:bold}.navrow .submit{background:var(--green);color:#fff;border:0}
+.sidepanel{padding:18px;height:max-content;position:sticky;top:10px}.legend{border:3px dotted #777;padding:15px;margin-bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}.legenditem{display:flex;align-items:center;gap:10px}.symbol{width:35px;height:30px;border:1px solid #aaa;background:#eee;border-radius:4px;display:grid;place-items:center;font-weight:bold}.symbol.notanswered{background:var(--red);color:#fff;border:0;clip-path:polygon(0 0,100% 20%,100% 100%,0 100%)}.symbol.answered{background:#2db52c;color:#fff;border:0;clip-path:polygon(0 0,100% 20%,100% 100%,0 100%)}.symbol.marked{border-radius:50%;background:var(--purple);color:white}.symbol.both{border-radius:50%;background:var(--purple);color:white;border:4px solid #8ddc69}.counts{display:flex;justify-content:space-between;gap:8px;color:#5b6570;font-size:13px;margin:8px 0 16px}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:390px;overflow:auto;padding:3px}.qbtn{height:42px;border:1px solid #aaa;border-radius:5px;background:#eee;color:#333}.qbtn.current{outline:3px solid #333;outline-offset:-3px}.qbtn.answered{background:#2db52c;color:#fff;border-color:#249a24}.qbtn.marked{background:var(--purple);color:#fff;border-radius:50%}.qbtn.both{background:var(--purple);color:#fff;border:4px solid #85d76d;border-radius:50%}.qbtn.notanswered{background:var(--red);color:white;border-color:#c33}
+.sectiontabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.sectiontabs button{padding:9px 12px;border:1px solid #b9c2ca;background:#f4f6f8;font-weight:bold}.sectiontabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}.sectionstats{font-size:13px;color:#5d6873;margin:12px 0}.footer{text-align:center;padding:20px;color:#74808b;font-size:12px}
+.resultbox{max-width:900px;margin:35px auto;background:white;padding:35px;box-shadow:0 2px 14px #0001}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.resultmetric{padding:18px;background:#f1f5f8;text-align:center}.resultmetric strong{display:block;font-size:26px;color:var(--navy);margin-top:8px}
+@media(max-width:950px){.examlayout{grid-template-columns:1fr}.sidepanel{position:static}.palette{grid-template-columns:repeat(8,1fr);max-height:250px}.question-panel{min-height:unset}}@media(max-width:560px){.instructions{padding:22px 18px;margin:12px}.question-panel{padding:16px}.options{grid-template-columns:1fr}.palette{grid-template-columns:repeat(5,1fr)}.topbar{padding:10px 14px}.brandmark{width:52px;height:52px}.brand h1{font-size:16px}.resultgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">◉</div><div><h1>VIGYAN TESTLAB</h1><p>CSIR • DBT • LIFE SCIENCES • BIOTECHNOLOGY</p></div></div>
+ <div class="topright"><span class="pill">ENGLISH　⌄</span><div style="margin-top:8px">ONLINE MOCK EXAMINATION</div></div>
+</header>
+
+<section id="loginPage" class="page active">
+ <div class="login-wrap"><form class="login-card" id="loginForm">
+  <h2>Login (Demo)</h2>
+  <div class="field"><label for="username">Username / Candidate ID</label><input id="username" placeholder="Enter your name or candidate ID" required></div>
+  <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Enter demo password" required></div>
+  <button class="primary" type="submit">LOGIN</button><p class="login-hint">Click Login To proceed</p>
+  <p style="font-size:12px;color:#777;text-align:center;margin:22px 0 0">Demo portal — any non-empty username and password will work.</p>
+ </form></div>
+</section>
+
+<section id="instructionPage" class="page">
+ <main class="instructions">
+  <h2>Please read the instructions carefully</h2>
+  <h3>General Instructions:</h3>
+  <ol>
+   <li>Total duration of this mock examination is <b>120 minutes</b>. The countdown timer is displayed at the top of the screen. When the timer reaches zero, the test will be submitted automatically.</li>
+   <li>The question paper contains three sections: Section A, Section B and Section C. You may move between sections and questions during the examination.</li>
+   <li>Each question has four options. Select only one answer for each question. You can change an answer before submitting the test.</li>
+   <li><b>Section A:</b> 20 questions are provided. You may attempt a maximum of 15 questions. Once 15 questions have been answered, unanswered questions in this section will be locked.</li>
+   <li><b>Section B:</b> 50 questions (Q21–Q70) are provided. You may attempt a maximum of 35 questions. Once 35 questions have been answered, unanswered questions in this section will be locked.</li>
+   <li><b>Section C:</b> 75 questions (Q71–Q145) are provided. You may attempt a maximum of 25 questions. Once 25 questions have been answered, unanswered questions in this section will be locked.</li>
+  </ol>
+  <h3>Marking Scheme:</h3>
+  <ul><li>Sections A and B: <b>+2</b> for each correct answer and <b>−0.5</b> for each incorrect answer.</li><li>Section C: <b>+4</b> for each correct answer and <b>−1</b> for each incorrect answer.</li><li>Unanswered questions carry zero marks. Maximum marks under this configuration: <b>200</b>.</li></ul>
+  <h3>Answering a Question:</h3>
+  <ol>
+   <li>Click an option to select your answer. Click the same option again or use <b>Clear</b> to remove your answer.</li>
+   <li>Click <b>Save &amp; Next</b> to save the answer and move to the next question.</li>
+   <li>Click <b>Mark for Review &amp; Next</b> to mark a question for later review. An answered-and-marked question remains eligible for evaluation.</li>
+   <li>Use the question palette to jump directly to any question. The palette indicates not visited, not answered, answered, and marked-for-review states.</li>
+   <li>Once the maximum attempt limit of a section is reached, you can still change or clear already answered questions, but you cannot answer a new question in that section unless an existing answer is cleared.</li>
+  </ol>
+  <h3>Important:</h3><p>This is a practice interface. The question bank initially contains editable sample/placeholder questions. Replace the question data in the <code>QUESTION_BANK</code> array in this HTML file before publishing a real test.</p>
+  <label style="display:flex;gap:10px;align-items:flex-start;margin-top:24px"><input type="checkbox" id="agree" checked> I have read and understood the instructions and agree to proceed with this mock test.</label>
+  <button class="proceed" id="proceedBtn">PROCEED</button>
+ </main>
+</section>
+
+<section id="examPage" class="page">
+ <div class="examhead">
+  <div class="candidate"><div class="avatar">●</div><div><div>Candidate Name : <strong id="candidateName">Candidate</strong></div><div>Exam Name : <strong>CSIR / DBT MOCK TEST</strong></div><div>Subject : <strong>LIFE SCIENCES &amp; BIOTECHNOLOGY</strong></div></div></div>
+  <div>Remaining Time　<span class="timer" id="timer">02:00:00</span></div>
+ </div>
+ <div class="examlayout">
+  <main class="question-panel">
+   <div class="sectiontabs" id="sectionTabs"><button data-section="A" class="active">SECTION A</button><button data-section="B">SECTION B</button><button data-section="C">SECTION C</button></div>
+   <div class="qtop"><h2 id="questionHeading">Question 1</h2><span class="section-tag" id="sectionTag">SECTION A</span></div>
+   <div class="qbody"><div class="qnumber" id="qNumber">Question 1</div><div class="qtext" id="qText"></div><div class="options" id="options"></div><div class="capnotice" id="capNotice"></div></div>
+   <div class="qactions"><button class="action save" id="saveNext">SAVE &amp; NEXT</button><button class="action clear" id="clearAnswer">CLEAR</button><button class="action review" id="saveReview">SAVE &amp; MARK FOR REVIEW</button><button class="action marknext" id="markNext">MARK FOR REVIEW &amp; NEXT</button></div>
+   <div class="navrow"><div><button id="prevBtn">‹‹ BACK</button> <button id="nextBtn">NEXT ››</button></div><button class="submit" id="submitBtn">SUBMIT</button></div>
+  </main>
+  <aside class="sidepanel">
+   <div class="legend">
+    <div class="legenditem"><span class="symbol">143</span> Not Visited</div>
+    <div class="legenditem"><span class="symbol notanswered">2</span> Not Answered</div>
+    <div class="legenditem"><span class="symbol answered">0</span> Answered</div>
+    <div class="legenditem"><span class="symbol marked">0</span> Marked for Review</div>
+    <div class="legenditem" style="grid-column:1/-1"><span class="symbol both">0</span> Answered &amp; Marked for Review</div>
+   </div>
+   <div class="counts" id="counts"></div>
+   <div class="sectionstats" id="sectionStats"></div>
+   <div class="palette" id="palette"></div>
+  </aside>
+ </div>
+ <div class="footer">Vigyan TestLab • Practice with purpose</div>
+</section>
+
+<section id="resultPage" class="page">
+ <div class="resultbox"><h2>Test submitted</h2><p>Your mock-test summary is shown below.</p><div class="resultgrid" id="resultGrid"></div><div id="resultDetails"></div><button class="primary" onclick="location.reload()">START NEW MOCK TEST</button></div>
+</section>
+
+<script>
+// Replace this array with your own question bank. IDs are global question numbers (1–145).
+// Example: {id:1, section:"A", text:"Question text?", options:["A","B","C","D"], answer:0}
+const QUESTION_BANK = [
+ {id:1,section:"A",text:"A precious stone breaks into four pieces having weights in the proportion 1:2:3:4. The value of such a stone is proportional to the square of its weight. What is the percentage loss in value incurred due to breaking?",options:["0%","30%","70%","90%"],answer:2},
+ ...Array.from({length:144},(_,i)=>({id:i+2,section:i+2<=20?"A":i+2<=70?"B":"C",text:`Practice question ${i+2}: Replace this placeholder with your CSIR-NET / DBT Life Sciences or Biotechnology question.`,options:["Option A","Option B","Option C","Option D"],answer:null}))
+];
+const CONFIG={A:{start:1,end:20,max:15,correct:2,wrong:-0.5},B:{start:21,end:70,max:35,correct:2,wrong:-0.5},C:{start:71,end:145,max:25,correct:4,wrong:-1}};
+const state={current:1,answers:{},marked:{},visited:{},remaining:7200,finished:false};
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();$('candidateName').textContent=$('username').value.trim();showPage('instructionPage')});
+$('proceedBtn').onclick=()=>{if(!$('agree').checked){alert('Please confirm that you have read the instructions.');return}showPage('examPage');render();startTimer()};
+function sectionOf(id){return id<=20?'A':id<=70?'B':'C'}
+function sectionCount(s){let c=0;for(let i=CONFIG[s].start;i<=CONFIG[s].end;i++)if(state.answers[i]!==undefined)c++;return c}
+function question(id){return QUESTION_BANK[id-1]}
+function status(id){if(state.answers[id]!==undefined&&state.marked[id])return'both';if(state.answers[id]!==undefined)return'answered';if(state.marked[id])return'marked';if(state.visited[id])return'notanswered';return'unvisited'}
+function render(){const q=question(state.current),s=sectionOf(state.current),cfg=CONFIG[s],answered=sectionCount(s),st=status(state.current);state.visited[state.current]=true;
+ $('questionHeading').textContent='Question '+state.current;$('qNumber').textContent='Question '+state.current+'  |  Section '+s;$('sectionTag').textContent='SECTION '+s;$('qText').textContent=q.text;
+ $('sectionTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.section===s));
+ $('options').innerHTML='';const locked=state.answers[state.current]===undefined&&answered>=cfg.max;
+ q.options.forEach((opt,index)=>{const label=document.createElement('label');label.className='option'+(state.answers[state.current]===index?' selected':'')+(locked?' disabled':'');const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.checked=state.answers[state.current]===index;radio.disabled=locked;radio.addEventListener('change',()=>{if(radio.checked){state.answers[state.current]=index;render()}});const span=document.createElement('span');span.textContent=(index+1)+') '+opt;label.append(radio,span);$('options').append(label)});
+ $('capNotice').classList.toggle('show',locked);$('capNotice').textContent=locked?`Attempt limit reached for Section ${s} (${cfg.max} questions). Clear an existing answer in this section to unlock a new question.`:'';
+ $('counts').innerHTML=`<span>Answered: <b>${sectionCount('A')+sectionCount('B')+sectionCount('C')}</b></span><span>Marked: <b>${Object.keys(state.marked).filter(k=>state.marked[k]).length}</b></span>`;
+ $('sectionStats').textContent=`Section ${s}: ${answered}/${cfg.max} attempts used (maximum ${cfg.max})`;
+ renderPalette();
+}
+function renderPalette(){const s=sectionOf(state.current),cfg=CONFIG[s];$('palette').innerHTML='';for(let i=cfg.start;i<=cfg.end;i++){const b=document.createElement('button');b.className='qbtn '+status(i)+(i===state.current?' current':'');b.textContent=String(i).padStart(2,'0');b.title=`Question ${i}: ${status(i)}`;b.onclick=()=>{state.current=i;render()};$('palette').append(b)}}
+function moveTo(id){state.current=Math.max(1,Math.min(145,id));render()}
+function nextInSection(){const cfg=CONFIG[sectionOf(state.current)];return state.current<cfg.end?state.current+1:Math.min(145,state.current+1)}
+$('saveNext').onclick=()=>moveTo(nextInSection());
+$('nextBtn').onclick=()=>moveTo(Math.min(145,state.current+1));$('prevBtn').onclick=()=>moveTo(Math.max(1,state.current-1));
+$('clearAnswer').onclick=()=>{delete state.answers[state.current];render()};
+function markCurrent(){state.marked[state.current]=!state.marked[state.current];render()}
+$('saveReview').onclick=()=>{state.marked[state.current]=true;render()};
+$('markNext').onclick=()=>{state.marked[state.current]=true;moveTo(nextInSection())};
+$('sectionTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-section]');if(!b)return;moveTo(CONFIG[b.dataset.section].start)});
+$('submitBtn').onclick=()=>{if(confirm('Are you sure you want to submit the test?'))finish()};
+function startTimer(){const tick=()=>{if(state.finished)return;const h=Math.floor(state.remaining/3600),m=Math.floor(state.remaining%3600/60),s=state.remaining%60;$('timer').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');if(state.remaining<=0){finish();return}state.remaining--;setTimeout(tick,1000)};tick()}
+function finish(){if(state.finished)return;state.finished=true;let total=0,correct=0,wrong=0,unanswered=0,details='';for(const s of ['A','B','C']){const cfg=CONFIG[s];let c=0,w=0,u=0,score=0;for(let i=cfg.start;i<=cfg.end;i++){const ans=state.answers[i],key=question(i).answer;if(ans===undefined){u++;continue}if(key!==null&&key!==undefined&&ans===key){c++;score+=cfg.correct}else if(key!==null&&key!==undefined){w++;score+=cfg.wrong}else{u++}}total+=score;correct+=c;wrong+=w;unanswered+=u;details+=`<p><b>Section ${s}</b> — Correct: ${c}, Incorrect: ${w}, Unanswered/unkeyed: ${u}, Score: ${score.toFixed(2)}</p>`}
+ showPage('resultPage');$('resultGrid').innerHTML=`<div class="resultmetric">Total score<strong>${total.toFixed(2)}</strong></div><div class="resultmetric">Correct<strong>${correct}</strong></div><div class="resultmetric">Incorrect<strong>${wrong}</strong></div>`;$('resultDetails').innerHTML=details+'<p style="color:#667">Note: placeholder questions have no answer key and are counted as unkeyed. Add answer indices (0–3) in QUESTION_BANK to enable accurate scoring.</p>'}
+</script>
+</body></html>
