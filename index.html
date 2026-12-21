@@ -802,16 +802,20 @@ function choosePortal(mode) {
   authMode = "login";
   $("portalChooser").style.display = "none";
   $("loginForm").style.display = "block";
-  $("authHeading").textContent = mode === "student" ? "Student Login" : "Administrator Login";
-  $("authButton").textContent = "LOGIN";
-  $("nameField").style.display = "none";
-  $("fullName").required = false;
-  $("authSwitchRow").style.display = mode === "student" ? "block" : "none";
-  $("authRecoveryActions").style.display = "block";
-  $("toggleAuth").textContent = "Create Account";
-  $("authSwitchText").textContent = "New student?";
-  $("recoveryDivider").style.display = "inline";
-  showAuthMessage("");
+  const isStudent = mode === "student";
+  $("authHeading").textContent = isStudent ? "Student Access" : "Administrator Login";
+  $("authButton").textContent = isStudent ? "ENTER STUDENT PORTAL" : "LOGIN";
+  // Student access is open: no email, password, registration, or verification required.
+  $("nameField").style.display = isStudent ? "block" : "none";
+  $("fullName").required = isStudent;
+  $("email").required = !isStudent;
+  $("password").required = !isStudent;
+  $("email").disabled = isStudent;
+  $("password").disabled = isStudent;
+  $("authSwitchRow").style.display = "none";
+  $("authRecoveryActions").style.display = "none";
+  $("fullName").value = "";
+  showAuthMessage(isStudent ? "Enter your name to start. No account, email verification, or password is needed." : "");
 }
 
 $("studentPortalBtn").addEventListener("click", () => choosePortal("student"));
@@ -842,6 +846,15 @@ $("loginForm").addEventListener("submit", async (e) => {
   const password = $("password").value;
   const fullName = $("fullName").value.trim();
   const button = $("authButton");
+
+  if (portalMode === "student") {
+    if (!fullName) {
+      showAuthMessage("Please enter your name to continue.", true);
+      return;
+    }
+    enterExamination(fullName);
+    return;
+  }
   button.disabled = true;
   button.textContent = "PLEASE WAIT...";
 
