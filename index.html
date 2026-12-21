@@ -870,6 +870,14 @@ $("loginForm").addEventListener("submit", async (e) => {
       return;
     }
 
+    // The administrator portal is allowlisted to one exact email address.
+    // This client-side check improves the user experience; sensitive admin data/actions
+    // must also be protected by Supabase RLS or server-side authorization.
+    const ADMIN_EMAIL = "arkapv.das@gmail.com";
+    if (portalMode === "admin" && email.toLowerCase() !== ADMIN_EMAIL) {
+      throw new Error("Administrator access is restricted to the authorized administrator account.");
+    }
+
     const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
     if (error) {
       const msg = (error.message || "").toLowerCase();
@@ -881,13 +889,14 @@ $("loginForm").addEventListener("submit", async (e) => {
 
     const user = data.user;
     if (portalMode === "admin") {
+      const authenticatedEmail = (user.email || "").toLowerCase();
       const roles = user.app_metadata?.roles || [];
       const isAdmin = user.app_metadata?.role === "admin" || roles.includes("admin");
-      if (!isAdmin) {
+      if (authenticatedEmail !== ADMIN_EMAIL || !isAdmin) {
         await supabaseClient.auth.signOut();
-        throw new Error("Access denied. This account is not authorized as an administrator. Contact the site administrator.");
+        throw new Error("Access denied. Only the authorized administrator account can enter this portal.");
       }
-      $("adminWelcome").textContent = "Signed in as " + (user.email || "administrator");
+      $("adminWelcome").textContent = "Signed in as " + user.email;
       showPage("adminPage");
     } else {
       const name = user.user_metadata?.full_name || email;
