@@ -274,6 +274,21 @@
             border: 1px solid #e1e4e7
         }
 
+
+        .question-graph {
+            margin: 18px 0 22px;
+            padding: 14px;
+            background: #fff;
+            border: 1px solid #d8e0e8;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        .question-graph svg { display:block; width:100%; min-width:320px; height:auto; }
+        .question-graph text { font-family: Arial, sans-serif; fill:#263746; font-size:13px; }
+        .question-graph .axis { stroke:#263746; stroke-width:1.6; }
+        .question-graph .grid { stroke:#dfe6ed; stroke-width:1; }
+        .question-graph .flow-line { fill:none; stroke:#247db3; stroke-width:3.5; stroke-linejoin:round; stroke-linecap:round; }
+        .question-graph .point { fill:#fff; stroke:#247db3; stroke-width:2.5; }
         .question-panel {
             padding: 22px 24px;
             min-height: 570px
@@ -752,7 +767,7 @@
             <main class="question-panel">
                 <div class="sectiontabs" id="sectionTabs"><button data-section="A" class="active">SECTION A</button><button data-section="B">SECTION B</button><button data-section="C">SECTION C</button></div>
                 <div class="qtop"><h2 id="questionHeading">Question 1</h2><span class="section-tag" id="sectionTag">SECTION A</span></div>
-                <div class="qbody"><div class="qnumber" id="qNumber">Question 1</div><div class="qtext" id="qText"></div><div class="options" id="options"></div><div class="capnotice" id="capNotice"></div></div>
+                <div class="qbody"><div class="qnumber" id="qNumber">Question 1</div><div class="qtext" id="qText"></div><div id="questionGraph" class="question-graph" style="display:none"></div><div class="options" id="options"></div><div class="capnotice" id="capNotice"></div></div>
                 <div class="qactions"><button class="action save" id="saveNext">SAVE &amp; NEXT</button><button class="action clear" id="clearAnswer">CLEAR</button><button class="action review" id="saveReview">SAVE &amp; MARK FOR REVIEW</button><button class="action marknext" id="markNext">MARK FOR REVIEW &amp; NEXT</button></div>
                 <div class="navrow"><div><button id="prevBtn">‹‹ BACK</button> <button id="nextBtn">NEXT ››</button></div><button class="submit" id="submitBtn">SUBMIT</button></div>
             </main>
@@ -780,7 +795,7 @@
         // Replace this array with your own question bank. IDs are global question numbers (1–145).
         // Example: {id:1, section:"A", text:"Question text?", options:["A","B","C","D"], answer:0}
         const QUESTION_BANK = [
-        {id:1,section:"A",text:"A precious stone breaks into four pieces having weights in the proportion 1:2:3:4. The value of such a stone is proportional to the square of its weight. What is the percentage loss in value incurred due to breaking?",options:["0%","30%","70%","90%"],answer:2},
+        {id:1,section:"A",text:"The graph shows how the rate of flow of a liquid changes with time. Calculate the average flow rate over the 10-second interval.",options:["7.2 mL/s","8.0 mL/s","8.8 mL/s","10.4 mL/s"],answer:2,graph:"flow-rate"},
         ...Array.from({length:144},(_,i)=>({id:i+2,section:i+2<=20?"A":i+2<=70?"B":"C",text:`Practice question ${i+2}: Replace this placeholder with your CSIR-NET / DBT Life Sciences or Biotechnology question.`,options:["Option A","Option B","Option C","Option D"],answer:null}))
         ];
         const CONFIG={A:{start:1,end:20,max:15,correct:2,wrong:-0.5},B:{start:21,end:70,max:35,correct:2,wrong:-0.5},C:{start:71,end:145,max:25,correct:4,wrong:-1}};
@@ -969,6 +984,24 @@ function enterExamination(name) {
         function status(id){if(state.answers[id]!==undefined&&state.marked[id])return'both';if(state.answers[id]!==undefined)return'answered';if(state.marked[id])return'marked';if(state.visited[id])return'notanswered';return'unvisited'}
         function render(){const q=question(state.current),s=sectionOf(state.current),cfg=CONFIG[s],answered=sectionCount(s),st=status(state.current);state.visited[state.current]=true;
         $('questionHeading').textContent='Question '+state.current;$('qNumber').textContent='Question '+state.current+'  |  Section '+s;$('sectionTag').textContent='SECTION '+s;$('qText').textContent=q.text;
+        const graphBox = $('questionGraph');
+        if (q.graph === 'flow-rate') {
+          graphBox.style.display = 'block';
+          graphBox.innerHTML = `<svg viewBox="0 0 620 340" role="img" aria-label="Rate of flow against time. The rate is 8 millilitres per second from 0 to 4 seconds, rises linearly to 16 at 6 seconds, then falls linearly to zero at 10 seconds.">
+            <text x="310" y="22" text-anchor="middle" font-size="16" font-weight="700">Rate of flow against time</text>
+            <line class="grid" x1="72" y1="265" x2="570" y2="265"/><line class="grid" x1="72" y1="207.5" x2="570" y2="207.5"/><line class="grid" x1="72" y1="150" x2="570" y2="150"/><line class="grid" x1="72" y1="92.5" x2="570" y2="92.5"/><line class="grid" x1="72" y1="35" x2="570" y2="35"/>
+            <line class="axis" x1="72" y1="35" x2="72" y2="265"/><line class="axis" x1="72" y1="265" x2="570" y2="265"/>
+            <text x="60" y="270" text-anchor="end">0</text><text x="60" y="212" text-anchor="end">4</text><text x="60" y="155" text-anchor="end">8</text><text x="60" y="97" text-anchor="end">12</text><text x="60" y="40" text-anchor="end">16</text>
+            <text x="72" y="286" text-anchor="middle">0</text><text x="171.6" y="286" text-anchor="middle">2</text><text x="271.2" y="286" text-anchor="middle">4</text><text x="370.8" y="286" text-anchor="middle">6</text><text x="470.4" y="286" text-anchor="middle">8</text><text x="570" y="286" text-anchor="middle">10</text>
+            <polyline class="flow-line" points="72,150 171.6,150 271.2,150 370.8,35 570,265"/>
+            <circle class="point" cx="72" cy="150" r="4.5"/><circle class="point" cx="171.6" cy="150" r="4.5"/><circle class="point" cx="271.2" cy="150" r="4.5"/><circle class="point" cx="370.8" cy="35" r="4.5"/><circle class="point" cx="570" cy="265" r="4.5"/>
+            <text x="321" y="326" text-anchor="middle" font-weight="700">Time (s)</text>
+            <text x="17" y="150" text-anchor="middle" font-weight="700" transform="rotate(-90 17 150)">Rate of flow (mL/s)</text>
+          </svg>`;
+        } else {
+          graphBox.style.display = 'none';
+          graphBox.innerHTML = '';
+        }
         $('sectionTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.section===s));
         $('options').innerHTML='';const locked=state.answers[state.current]===undefined&&answered>=cfg.max;
         q.options.forEach((opt,index)=>{const label=document.createElement('label');label.className='option'+(state.answers[state.current]===index?' selected':'')+(locked?' disabled':'');const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.checked=state.answers[state.current]===index;radio.disabled=locked;radio.addEventListener('change',()=>{if(radio.checked){state.answers[state.current]=index;render()}});const span=document.createElement('span');span.textContent=(index+1)+') '+opt;label.append(radio,span);$('options').append(label)});
