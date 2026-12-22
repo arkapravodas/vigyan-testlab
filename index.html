@@ -260,6 +260,34 @@
             font-variant-numeric: tabular-nums
         }
 
+
+        .exam-tools{display:flex;align-items:center;gap:12px}
+        .calculator-launch{width:44px;height:42px;border:1px solid #b9c4d0;border-radius:9px;background:#fff;color:#164b7b;font-size:24px;box-shadow:0 2px 4px #0001;display:grid;place-items:center}
+        .calculator-launch:hover{background:#eaf4ff;border-color:#287db4}
+        .calc-backdrop{position:fixed;inset:0;background:rgba(15,28,42,.58);z-index:9998;display:none;align-items:center;justify-content:center;padding:16px}
+        .calc-backdrop.open{display:flex}
+        .scientific-calculator{width:min(680px,100%);background:#e7e7e7;border:1px solid #9aa4ae;border-radius:9px;box-shadow:0 18px 55px #0006;overflow:hidden;color:#222;font-family:Arial,sans-serif}
+        .calc-titlebar{height:52px;background:#4285e8;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:21px}
+        .calc-title-actions{display:flex;gap:9px;align-items:center}
+        .calc-title-actions button{border:0;border-radius:4px;padding:7px 13px;background:#65a9ed;color:white;font-weight:bold}
+        .calc-close{font-size:27px!important;padding:0 5px!important;background:transparent!important}
+        .calc-content{padding:14px 15px 16px}
+        .calc-display{width:100%;height:43px;background:white;border:1px solid #aaa;border-radius:5px;margin-bottom:10px;padding:5px 10px;text-align:right;font-size:25px;color:#111;overflow:auto;white-space:nowrap}
+        .calc-display.small{height:32px;font-size:16px;color:#555}
+        .calc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px}
+        .calc-toolbar button,.calc-grid button{min-height:38px;border:1px solid #bbb;border-radius:7px;background:linear-gradient(#fff,#e8e8e8);box-shadow:0 2px 1px #aaa;font-size:17px;font-weight:600;color:#444}
+        .calc-toolbar button{padding:6px 12px}
+        .calc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+        .calc-grid button{min-height:43px;padding:5px 2px}
+        .calc-grid button:hover,.calc-toolbar button:hover{filter:brightness(.96);border-color:#7b9fca}
+        .calc-grid .calc-red{background:#e64c3c;color:#fff;border-color:#d33}
+        .calc-grid .calc-equals{background:#24c879;color:#fff;border-color:#18a75f;font-size:25px;grid-row:span 2}
+        .calc-grid .calc-zero{grid-column:span 2}
+        .calc-grid .calc-memory{background:#f5f5f5}
+        .calc-mode{display:flex;gap:12px;align-items:center;font-size:14px}
+        .calc-mode label{display:flex;align-items:center;gap:4px}
+        @media(max-width:480px){.calc-content{padding:10px}.calc-grid{gap:5px}.calc-grid button{font-size:14px;min-height:39px}.calc-titlebar{font-size:18px}.calc-toolbar{flex-wrap:wrap}.exam-tools{gap:7px}}
+
         .examlayout {
             display: grid;
             grid-template-columns: minmax(0,1fr) 360px;
@@ -617,7 +645,35 @@
             }
 
         @media(max-width:950px) {
-            .examlayout {
+    
+        .exam-tools{display:flex;align-items:center;gap:12px}
+        .calculator-launch{width:44px;height:42px;border:1px solid #b9c4d0;border-radius:9px;background:#fff;color:#164b7b;font-size:24px;box-shadow:0 2px 4px #0001;display:grid;place-items:center}
+        .calculator-launch:hover{background:#eaf4ff;border-color:#287db4}
+        .calc-backdrop{position:fixed;inset:0;background:rgba(15,28,42,.58);z-index:9998;display:none;align-items:center;justify-content:center;padding:16px}
+        .calc-backdrop.open{display:flex}
+        .scientific-calculator{width:min(680px,100%);background:#e7e7e7;border:1px solid #9aa4ae;border-radius:9px;box-shadow:0 18px 55px #0006;overflow:hidden;color:#222;font-family:Arial,sans-serif}
+        .calc-titlebar{height:52px;background:#4285e8;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:21px}
+        .calc-title-actions{display:flex;gap:9px;align-items:center}
+        .calc-title-actions button{border:0;border-radius:4px;padding:7px 13px;background:#65a9ed;color:white;font-weight:bold}
+        .calc-close{font-size:27px!important;padding:0 5px!important;background:transparent!important}
+        .calc-content{padding:14px 15px 16px}
+        .calc-display{width:100%;height:43px;background:white;border:1px solid #aaa;border-radius:5px;margin-bottom:10px;padding:5px 10px;text-align:right;font-size:25px;color:#111;overflow:auto;white-space:nowrap}
+        .calc-display.small{height:32px;font-size:16px;color:#555}
+        .calc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px}
+        .calc-toolbar button,.calc-grid button{min-height:38px;border:1px solid #bbb;border-radius:7px;background:linear-gradient(#fff,#e8e8e8);box-shadow:0 2px 1px #aaa;font-size:17px;font-weight:600;color:#444}
+        .calc-toolbar button{padding:6px 12px}
+        .calc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+        .calc-grid button{min-height:43px;padding:5px 2px}
+        .calc-grid button:hover,.calc-toolbar button:hover{filter:brightness(.96);border-color:#7b9fca}
+        .calc-grid .calc-red{background:#e64c3c;color:#fff;border-color:#d33}
+        .calc-grid .calc-equals{background:#24c879;color:#fff;border-color:#18a75f;font-size:25px;grid-row:span 2}
+        .calc-grid .calc-zero{grid-column:span 2}
+        .calc-grid .calc-memory{background:#f5f5f5}
+        .calc-mode{display:flex;gap:12px;align-items:center;font-size:14px}
+        .calc-mode label{display:flex;align-items:center;gap:4px}
+        @media(max-width:480px){.calc-content{padding:10px}.calc-grid{gap:5px}.calc-grid button{font-size:14px;min-height:39px}.calc-titlebar{font-size:18px}.calc-toolbar{flex-wrap:wrap}.exam-tools{gap:7px}}
+
+        .examlayout {
                 grid-template-columns: 1fr
             }
 
@@ -735,7 +791,7 @@
             <h2>Please read the instructions carefully</h2>
             <h3>General Instructions:</h3>
             <ol>
-                <li>Total duration of this mock examination is <b>120 minutes</b>. The countdown timer is displayed at the top of the screen. When the timer reaches zero, the test will be submitted automatically.</li>
+                <li>Total duration of this mock examination is <b>3 hours (180 minutes)</b>. The countdown timer is displayed at the top of the screen. When the timer reaches zero, the test will be submitted automatically.</li>
                 <li>The question paper contains three sections: Section A, Section B and Section C. You may move between sections and questions during the examination.</li>
                 <li>Each question has four options. Select only one answer for each question. You can change an answer before submitting the test.</li>
                 <li><b>Section A:</b> 20 questions are provided. You may attempt a maximum of 15 questions. Once 15 questions have been answered, unanswered questions in this section will be locked.</li>
@@ -761,7 +817,10 @@
     <section id="examPage" class="page">
         <div class="examhead">
             <div class="candidate"><div class="avatar">●</div><div><div>Candidate Name : <strong id="candidateName">Candidate</strong></div><div>Exam Name : <strong>CSIR / DBT MOCK TEST</strong></div><div>Subject : <strong>LIFE SCIENCES &amp; BIOTECHNOLOGY</strong></div></div></div>
-            <div>Remaining Time　<span class="timer" id="timer">02:00:00</span></div>
+            <div><div class="exam-tools">
+                <div>Remaining Time　<span class="timer" id="timer">03:00:00</span></div>
+                <button type="button" class="calculator-launch" id="openCalculator" title="Open scientific calculator" aria-label="Open scientific calculator">🖩</button>
+            </div></div>
         </div>
         <div class="examlayout">
             <main class="question-panel">
@@ -791,15 +850,44 @@
         <div class="resultbox"><h2>Test submitted</h2><p>Your mock-test summary is shown below.</p><div class="resultgrid" id="resultGrid"></div><div id="resultDetails"></div><button class="primary" onclick="location.reload()">START NEW MOCK TEST</button></div>
     </section>
 
+
+    <div class="calc-backdrop" id="calculatorBackdrop" role="dialog" aria-modal="true" aria-label="Scientific calculator">
+      <div class="scientific-calculator">
+        <div class="calc-titlebar"><span>Scientific Calculator</span><div class="calc-title-actions"><button type="button" id="calcHelp">Help</button><button type="button" class="calc-close" id="closeCalculator" aria-label="Close calculator">×</button></div></div>
+        <div class="calc-content">
+          <div class="calc-display small" id="calcExpression" aria-live="polite"></div>
+          <div class="calc-display" id="calcResult">0</div>
+          <div class="calc-toolbar"><button type="button" data-calc="mod">mod</button><div class="calc-mode"><label><input type="radio" name="calcAngle" value="deg" checked> Deg</label><label><input type="radio" name="calcAngle" value="rad"> Rad</label></div><div style="display:flex;gap:6px"><button type="button" data-calc="MC">MC</button><button type="button" data-calc="MR">MR</button><button type="button" data-calc="MS">MS</button><button type="button" data-calc="M+">M+</button><button type="button" data-calc="M-">M-</button></div></div>
+          <div class="calc-grid">
+            <button type="button" data-calc="sinh(">sinh</button><button type="button" data-calc="cosh(">cosh</button><button type="button" data-calc="tanh(">tanh</button><button type="button" data-calc="exp(">Exp</button><button type="button" data-calc="(">(</button><button type="button" data-calc=")">)</button><button type="button" class="calc-red" data-calc="back">←</button>
+            <button type="button" data-calc="asinh(">sinh⁻¹</button><button type="button" data-calc="acosh(">cosh⁻¹</button><button type="button" data-calc="atanh(">tanh⁻¹</button><button type="button" data-calc="log2(">log₂x</button><button type="button" data-calc="ln(">ln</button><button type="button" data-calc="log10(">log</button><button type="button" data-calc="7">7</button>
+            <button type="button" data-calc="8">8</button><button type="button" data-calc="9">9</button><button type="button" data-calc="/">÷</button><button type="button" data-calc="%">%</button><button type="button" data-calc="pi">π</button><button type="button" data-calc="e">e</button><button type="button" data-calc="fact(">n!</button>
+            <button type="button" data-calc="pow(">logᵧx</button><button type="button" data-calc="^">xʸ</button><button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="cbrt(">∛</button><button type="button" data-calc="abs(">|x|</button><button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button>
+            <button type="button" data-calc="6">6</button><button type="button" data-calc="*">×</button><button type="button" data-calc="1/">1/x</button><button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="x²">x²</button>
+            <button type="button" data-calc="x³">x³</button><button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" data-calc="-">−</button><button type="button" class="calc-equals" data-calc="=">=</button>
+            <button type="button" data-calc="asin(">sin⁻¹</button><button type="button" data-calc="acos(">cos⁻¹</button><button type="button" data-calc="atan(">tan⁻¹</button><button type="button" data-calc="0" class="calc-zero">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="+">+</button>
+            <button type="button" class="calc-red" data-calc="clear">C</button><button type="button" class="calc-red" data-calc="sign">+/−</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
         // Replace this array with your own question bank. IDs are global question numbers (1–145).
         // Example: {id:1, section:"A", text:"Question text?", options:["A","B","C","D"], answer:0}
         const QUESTION_BANK = [
         {id:1,section:"A",text:"The graph shows how the rate of flow of a liquid changes with time. Calculate the average flow rate over the 10-second interval.",options:["7.2 mL/s","8.0 mL/s","8.8 mL/s","10.4 mL/s"],answer:2,graph:"flow-rate"},
-        ...Array.from({length:144},(_,i)=>i===0?({id:2,section:"A",text:"A precious stone breaks into four pieces having weights in the proportion 1:2:3:4. The value of such a stone is proportional to the square of its weight. What is the percentage loss in value incurred due to breaking?",options:["0%","30%","70%","90%"],answer:2}):({id:i+2,section:i+2<=20?"A":i+2<=70?"B":"C",text:`Practice question ${i+2}: Replace this placeholder with your CSIR-NET / DBT Life Sciences or Biotechnology question.`,options:["Option A","Option B","Option C","Option D"],answer:null}))
+        ...Array.from({length:144},(_,i)=>({
+          id:i+2,section:i+2<=20?"A":i+2<=70?"B":"C",
+          ...(i===0?{text:"A precious stone breaks into four pieces having weights in the proportion 1:2:3:4. The value of such a stone is proportional to the square of its weight. What is the percentage loss in value incurred due to breaking?",options:["0%","30%","70%","90%"],answer:2}:
+          i===1?{text:"Consider the following statements: All P are Q. Some Q are R. No R is S. Some P are S. Which of the following is necessarily true?",options:["Some Q are not R.","Some Q are S.","All Q are P.","No P is R."],answer:0}:
+          i===2?{text:"A laboratory has three experimental groups A, B and C. A contains twice as many samples as B. C contains 20% more samples than A. The total number of samples is 132. What is the number of samples in group B?",options:["20","22","24","30"],answer:2}:
+          i===3?{text:"If x + 1/x = 5, calculate x² + 1/x².",options:["21","23","25","27"],answer:1}:
+          {text:`Practice question ${i+2}: Replace this placeholder with your CSIR-NET / DBT Life Sciences or Biotechnology question.`,options:["Option A","Option B","Option C","Option D"],answer:null})
+        }))
         ];
         const CONFIG={A:{start:1,end:20,max:15,correct:2,wrong:-0.5},B:{start:21,end:70,max:35,correct:2,wrong:-0.5},C:{start:71,end:145,max:25,correct:4,wrong:-1}};
-        const state={current:1,answers:{},marked:{},visited:{},remaining:7200,finished:false};
+        const state={current:1,answers:{},marked:{},visited:{},remaining:10800,finished:false};
         const $=id=>document.getElementById(id);
         function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')}
 
@@ -1021,6 +1109,44 @@ function enterExamination(name) {
         $('markNext').onclick=()=>{state.marked[state.current]=true;moveTo(nextInSection())};
         $('sectionTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-section]');if(!b)return;moveTo(CONFIG[b.dataset.section].start)});
         $('submitBtn').onclick=()=>{if(confirm('Are you sure you want to submit the test?'))finish()};
+
+        // Scientific calculator: independent of the examination timer and question state.
+        const calc = {expr:"", memory:0, last:0};
+        const calcBackdrop = $("calculatorBackdrop");
+        function calcShow(){ $("calcExpression").textContent=calc.expr; $("calcResult").textContent=calc.last===0 && !calc.expr ? "0" : String(calc.last); }
+        function calcInsert(v){ if(v==="x²") calc.expr += "^2"; else if(v==="x³") calc.expr += "^3"; else calc.expr += v; calcShow(); }
+        function calcEval(){
+          let e=calc.expr.trim();
+          if(!e) return;
+          e=e.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/");
+          const deg=document.querySelector('input[name="calcAngle"]:checked').value==="deg";
+          const toRad=x=>deg?x*Math.PI/180:x, fromRad=x=>deg?x*180/Math.PI:x;
+          const fact=n=>{if(!Number.isInteger(n)||n<0||n>170)throw Error("Factorial requires an integer from 0 to 170");let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+          const funcs={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),asin:x=>fromRad(Math.asin(x)),acos:x=>fromRad(Math.acos(x)),atan:x=>fromRad(Math.atan(x)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,ln:Math.log,log10:Math.log10,log2:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp,fact,pow:(x,y)=>Math.log(x)/Math.log(y)};
+          e=e.replace(/\bpi\b/g,"Math.PI").replace(/\be\b/g,"Math.E");
+          e=e.replace(/\b(sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|asinh|acosh|atanh|ln|log10|log2|sqrt|cbrt|abs|exp|fact|pow)\(/g,(_,f)=>"F."+f+"(");
+          if(!/^[0-9+\-*/().,%\sA-Za-z_]+$/.test(e)||/[^0-9+\-*/().,%\sA-Za-z_]/.test(e)) { $("calcResult").textContent="Error"; return; }
+          try{const value=Function("F","return ("+e.replace(/%/g,"/100")+")")(funcs);if(!Number.isFinite(value))throw Error();calc.last=value;calc.expr=String(Number(value.toPrecision(12)));calcShow()}catch(err){$("calcResult").textContent="Error"}
+        }
+        document.querySelectorAll("[data-calc]").forEach(b=>b.addEventListener("click",()=>{
+          const v=b.dataset.calc;
+          if(v==="=")calcEval();
+          else if(v==="clear"){calc.expr="";calc.last=0;calcShow()}
+          else if(v==="back"){calc.expr=calc.expr.slice(0,-1);calcShow()}
+          else if(v==="sign"){if(calc.expr)calc.expr=calc.expr.startsWith("-")?calc.expr.slice(1):"-("+calc.expr+")";calcShow()}
+          else if(v==="MC")calc.memory=0;
+          else if(v==="MS")calc.memory=calc.last;
+          else if(v==="MR")calcInsert(String(calc.memory));
+          else if(v==="M+")calc.memory+=calc.last;
+          else if(v==="M-")calc.memory-=calc.last;
+          else calcInsert(v);
+        }));
+        $("openCalculator").addEventListener("click",()=>{calcBackdrop.classList.add("open");calcShow()});
+        $("closeCalculator").addEventListener("click",()=>calcBackdrop.classList.remove("open"));
+        calcBackdrop.addEventListener("click",e=>{if(e.target===calcBackdrop)calcBackdrop.classList.remove("open")});
+        $("calcHelp").addEventListener("click",()=>alert("Enter an expression using the scientific keys. Choose Deg or Rad for trigonometric functions. Use = to calculate, C to clear, ← to delete, and MC/MR/MS/M+/M- for memory."));
+        document.addEventListener("keydown",e=>{if(e.key==="Escape")calcBackdrop.classList.remove("open")});
+
         function startTimer(){const tick=()=>{if(state.finished)return;const h=Math.floor(state.remaining/3600),m=Math.floor(state.remaining%3600/60),s=state.remaining%60;$('timer').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');if(state.remaining<=0){finish();return}state.remaining--;setTimeout(tick,1000)};tick()}
         function finish(){if(state.finished)return;state.finished=true;let total=0,correct=0,wrong=0,unanswered=0,details='';for(const s of ['A','B','C']){const cfg=CONFIG[s];let c=0,w=0,u=0,score=0;for(let i=cfg.start;i<=cfg.end;i++){const ans=state.answers[i],key=question(i).answer;if(ans===undefined){u++;continue}if(key!==null&&key!==undefined&&ans===key){c++;score+=cfg.correct}else if(key!==null&&key!==undefined){w++;score+=cfg.wrong}else{u++}}total+=score;correct+=c;wrong+=w;unanswered+=u;details+=`<p><b>Section ${s}</b> — Correct: ${c}, Incorrect: ${w}, Unanswered/unkeyed: ${u}, Score: ${score.toFixed(2)}</p>`}
         showPage('resultPage');$('resultGrid').innerHTML=`<div class="resultmetric">Total score<strong>${total.toFixed(2)}</strong></div><div class="resultmetric">Correct<strong>${correct}</strong></div><div class="resultmetric">Incorrect<strong>${wrong}</strong></div>`;$('resultDetails').innerHTML=details+'<p style="color:#667">Note: placeholder questions have no answer key and are counted as unkeyed. Add answer indices (0–3) in QUESTION_BANK to enable accurate scoring.</p>'}
