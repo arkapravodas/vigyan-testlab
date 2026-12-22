@@ -267,7 +267,7 @@
         .calculator-launch:hover{background:#eaf4ff;border-color:#287db4}
         .calc-backdrop{position:fixed;inset:0;background:transparent;z-index:9998;display:none;pointer-events:none}
         .calc-backdrop.open{display:block}
-        .scientific-calculator{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,calc(100vw - 24px));background:#e7e7e7;border:1px solid #9aa4ae;border-radius:7px;box-shadow:0 12px 35px #0005;overflow:hidden;color:#222;font-family:Arial,sans-serif;pointer-events:auto;resize:both;min-width:330px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+        .scientific-calculator{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));background:#e7e7e7;border:1px solid #9aa4ae;border-radius:7px;box-shadow:0 12px 35px #0005;overflow:hidden;color:#222;font-family:Arial,sans-serif;pointer-events:auto;resize:both;min-width:330px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
         .calc-titlebar{height:42px;background:#4285e8;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 11px;font-size:17px;cursor:move;user-select:none}
         .calc-title-actions{display:flex;gap:7px;align-items:center}
         .calc-title-actions button{border:0;border-radius:3px;padding:5px 10px;background:#65a9ed;color:white;font-weight:bold;font-size:13px;cursor:pointer}
@@ -278,15 +278,15 @@
         .calc-toolbar{display:grid;grid-template-columns:auto 1fr auto;justify-content:space-between;align-items:center;gap:6px;margin:7px 0 9px}
         .calc-toolbar button,.calc-grid button{min-height:31px;border:1px solid #bbb;border-radius:5px;background:linear-gradient(#fff,#e8e8e8);box-shadow:0 1px 1px #aaa;font-size:14px;font-weight:600;color:#444;cursor:pointer}
         .calc-toolbar button{padding:4px 8px}
-        .calc-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
-        .calc-grid button{min-height:34px;padding:3px 1px;font-size:13px}
+        .calc-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(5,34px);gap:5px}
+        .calc-grid button{min-height:34px;padding:3px 1px;font-size:12px;min-width:0}\n        .calc-grid .calc-back{grid-column:7 / span 2}
         .calc-grid button:hover,.calc-toolbar button:hover{filter:brightness(.96);border-color:#7b9fca}
         .calc-grid .calc-red{background:#e64c3c;color:#fff;border-color:#d33}
-        .calc-grid .calc-equals{background:#24c879;color:#fff;border-color:#18a75f;font-size:22px;grid-column:9;grid-row:6 / span 2}
-        .calc-grid .calc-zero{grid-column:4 / span 2}
+        .calc-grid .calc-equals{background:#24c879;color:#fff;border-color:#18a75f;font-size:22px;grid-column:11;grid-row:4 / span 2}
+        .calc-grid .calc-zero{grid-column:7 / span 2}
         .calc-mode{display:flex;gap:9px;align-items:center;font-size:12px;justify-content:center}
         .calc-mode label{display:flex;align-items:center;gap:3px;white-space:nowrap}
-        @media(max-width:480px){.scientific-calculator{width:calc(100vw - 16px);min-width:0}.calc-content{padding:7px}.calc-grid{gap:4px}.calc-grid button{font-size:11px;min-height:31px}.calc-toolbar{grid-template-columns:auto 1fr}.calc-toolbar>div:last-child{grid-column:1 / -1;justify-content:space-between;display:flex}}
+        @media(max-width:480px){.scientific-calculator{width:calc(100vw - 16px);min-width:0}.calc-content{padding:7px}.calc-grid{grid-template-rows:repeat(5,30px);gap:3px}.calc-grid button{font-size:9px;min-height:30px;padding:2px 0}.calc-toolbar{grid-template-columns:auto 1fr}.calc-toolbar>div:last-child{grid-column:1 / -1;justify-content:space-between;display:flex}}
 
         .examlayout {
             display: grid;
@@ -859,12 +859,11 @@
           <div class="calc-display" id="calcResult">0</div>
           <div class="calc-toolbar"><button type="button" data-calc="mod">mod</button><div class="calc-mode"><label><input type="radio" name="calcAngle" value="deg" checked> Deg</label><label><input type="radio" name="calcAngle" value="rad"> Rad</label></div><div style="display:flex;gap:6px"><button type="button" data-calc="MC">MC</button><button type="button" data-calc="MR">MR</button><button type="button" data-calc="MS">MS</button><button type="button" data-calc="M+">M+</button><button type="button" data-calc="M-">M-</button></div></div>
           <div class="calc-grid">
-            <button type="button" data-calc="sinh(">sinh</button><button type="button" data-calc="cosh(">cosh</button><button type="button" data-calc="tanh(">tanh</button><button type="button" data-calc="exp(">Exp</button><button type="button" data-calc="(">(</button><button type="button" data-calc=")">)</button><button type="button" class="calc-red" data-calc="back">←</button><button type="button" class="calc-red" data-calc="clear">C</button><button type="button" class="calc-red" data-calc="sign">+/−</button>
-            <button type="button" data-calc="asinh(">sinh⁻¹</button><button type="button" data-calc="acosh(">cosh⁻¹</button><button type="button" data-calc="atanh(">tanh⁻¹</button><button type="button" data-calc="log2(">log₂x</button><button type="button" data-calc="ln(">ln</button><button type="button" data-calc="log10(">log</button><button type="button" data-calc="7">7</button><button type="button" data-calc="8">8</button><button type="button" data-calc="9">9</button>
-            <button type="button" data-calc="pi">π</button><button type="button" data-calc="e">e</button><button type="button" data-calc="fact(">n!</button><button type="button" data-calc="pow(">logᵧx</button><button type="button" data-calc="^">xʸ</button><button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="/">÷</button><button type="button" data-calc="%">%</button><button type="button" data-calc="1/">1/x</button>
-            <button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="x²">x²</button><button type="button" data-calc="x³">x³</button><button type="button" data-calc="cbrt(">∛</button><button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button><button type="button" data-calc="6">6</button>
-            <button type="button" data-calc="asin(">sin⁻¹</button><button type="button" data-calc="acos(">cos⁻¹</button><button type="button" data-calc="atan(">tan⁻¹</button><button type="button" data-calc="abs(">|x|</button><button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" data-calc="*">×</button><button type="button" data-calc="-">−</button>
-            <button type="button" data-calc="0" class="calc-zero">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="+">+</button><button type="button" class="calc-equals" data-calc="=">=</button>
+            <button type="button" data-calc="sinh(">sinh</button><button type="button" data-calc="cosh(">cosh</button><button type="button" data-calc="tanh(">tanh</button><button type="button" data-calc="exp(">Exp</button><button type="button" data-calc="(">(</button><button type="button" data-calc=")">)</button><button type="button" class="calc-red calc-back" data-calc="back">←</button><button type="button" class="calc-red" data-calc="clear">C</button><button type="button" class="calc-red" data-calc="sign">+/−</button><button type="button" data-calc="sqrt(">√</button>
+            <button type="button" data-calc="asinh(">sinh⁻¹</button><button type="button" data-calc="acosh(">cosh⁻¹</button><button type="button" data-calc="atanh(">tanh⁻¹</button><button type="button" data-calc="log2(">log₂x</button><button type="button" data-calc="ln(">ln</button><button type="button" data-calc="log10(">log</button><button type="button" data-calc="7">7</button><button type="button" data-calc="8">8</button><button type="button" data-calc="9">9</button><button type="button" data-calc="/">÷</button><button type="button" data-calc="%">%</button>
+            <button type="button" data-calc="pi">π</button><button type="button" data-calc="e">e</button><button type="button" data-calc="fact(">n!</button><button type="button" data-calc="pow(">logᵧx</button><button type="button" data-calc="exp(">eˣ</button><button type="button" data-calc="pow10(">10ˣ</button><button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button><button type="button" data-calc="6">6</button><button type="button" data-calc="*">×</button><button type="button" data-calc="1/">1/x</button>
+            <button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="^">xʸ</button><button type="button" data-calc="x³">x³</button><button type="button" data-calc="x²">x²</button><button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" data-calc="-">−</button><button type="button" class="calc-equals" data-calc="=">=</button>
+            <button type="button" data-calc="asin(">sin⁻¹</button><button type="button" data-calc="acos(">cos⁻¹</button><button type="button" data-calc="atan(">tan⁻¹</button><button type="button" data-calc="root4(">⁴√x</button><button type="button" data-calc="cbrt(">∛</button><button type="button" data-calc="abs(">|x|</button><button type="button" data-calc="0" class="calc-zero">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="+">+</button>
           </div>
         </div>
       </div>
@@ -1112,7 +1111,7 @@ function enterExamination(name) {
         const calc = {expr:"", memory:0, last:0};
         const calcBackdrop = $("calculatorBackdrop");
         function calcShow(){ $("calcExpression").textContent=calc.expr; $("calcResult").textContent=calc.last===0 && !calc.expr ? "0" : String(calc.last); }
-        function calcInsert(v){ if(v==="x²") calc.expr += "^2"; else if(v==="x³") calc.expr += "^3"; else calc.expr += v; calcShow(); }
+        function calcInsert(v){ if(v==="x²") calc.expr += "**2"; else if(v==="x³") calc.expr += "**3"; else if(v==="^") calc.expr += "**"; else if(v==="pow10(") calc.expr += "10**"; else calc.expr += v; calcShow(); }
         function calcEval(){
           let e=calc.expr.trim();
           if(!e) return;
@@ -1120,9 +1119,9 @@ function enterExamination(name) {
           const deg=document.querySelector('input[name="calcAngle"]:checked').value==="deg";
           const toRad=x=>deg?x*Math.PI/180:x, fromRad=x=>deg?x*180/Math.PI:x;
           const fact=n=>{if(!Number.isInteger(n)||n<0||n>170)throw Error("Factorial requires an integer from 0 to 170");let r=1;for(let i=2;i<=n;i++)r*=i;return r};
-          const funcs={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),asin:x=>fromRad(Math.asin(x)),acos:x=>fromRad(Math.acos(x)),atan:x=>fromRad(Math.atan(x)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,ln:Math.log,log10:Math.log10,log2:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp,fact,pow:(x,y)=>Math.log(x)/Math.log(y)};
+          const funcs={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),asin:x=>fromRad(Math.asin(x)),acos:x=>fromRad(Math.acos(x)),atan:x=>fromRad(Math.atan(x)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,ln:Math.log,log10:Math.log10,log2:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp,fact,pow:(x,y)=>Math.log(x)/Math.log(y),pow10:x=>10**x,root4:x=>Math.pow(x,0.25)};
           e=e.replace(/\bpi\b/g,"Math.PI").replace(/\be\b/g,"Math.E");
-          e=e.replace(/\b(sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|asinh|acosh|atanh|ln|log10|log2|sqrt|cbrt|abs|exp|fact|pow)\(/g,(_,f)=>"F."+f+"(");
+          e=e.replace(/\b(sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|asinh|acosh|atanh|ln|log10|log2|sqrt|cbrt|abs|exp|fact|pow|root4)\(/g,(_,f)=>"F."+f+"(");
           if(!/^[0-9+\-*/().,%\sA-Za-z_]+$/.test(e)||/[^0-9+\-*/().,%\sA-Za-z_]/.test(e)) { $("calcResult").textContent="Error"; return; }
           try{const value=Function("F","return ("+e.replace(/%/g,"/100")+")")(funcs);if(!Number.isFinite(value))throw Error();calc.last=value;calc.expr=String(Number(value.toPrecision(12)));calcShow()}catch(err){$("calcResult").textContent="Error"}
         }
