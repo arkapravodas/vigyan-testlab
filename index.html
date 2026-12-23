@@ -726,6 +726,19 @@
                 grid-template-columns: 1fr
             }
         }
+
+        .mock-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 18px}
+        .mock-tab{border:1px solid #c8d6e5;background:#f4f8fc;color:#24415d;padding:14px 10px;border-radius:9px;font-weight:800;cursor:pointer}
+        .mock-tab.active{background:#287fd0;color:#fff;border-color:#287fd0;box-shadow:0 4px 12px #287fd033}
+        .mock-tab.original-tab{grid-column:1/-1;background:#fff8e8;border-color:#e6c66b;color:#735313}
+        .mock-tab.original-tab.active{background:#7954a5;color:#fff;border-color:#7954a5}
+        .mock-description{background:#f7f9fc;border:1px solid #dce5ee;border-radius:10px;padding:16px;margin-bottom:18px}
+        .mock-description h3{margin:0 0 8px}.mock-description p{margin:6px 0;color:#4d5e70}
+        .review-list{margin-top:22px}.review-item{border:1px solid #dce4ed;border-radius:9px;padding:12px;margin:10px 0;background:#fff}
+        .review-item.correct{border-left:5px solid #20a464}.review-item.wrong{border-left:5px solid #d94b45}.review-item.unanswered{border-left:5px solid #8795a5}
+        .review-item .statusline{font-weight:800;margin-top:8px}.review-item .explain{color:#536273;margin-top:5px}
+        @media(max-width:600px){.mock-tabs{grid-template-columns:1fr}.mock-tab.original-tab{grid-column:auto}}
+
     </style>
 </head>
 <body>
@@ -786,6 +799,27 @@
     </section>
 
 
+
+    <section id="testSelectPage" class="page">
+      <main class="instructions">
+        <h2>Choose Your Mock Test</h2>
+        <p>Select one of the four shuffled CSIR-NET Life Sciences practice tests. Each test follows the 145-question, three-section pattern and uses the same marking scheme. Questions are shuffled independently within Sections A, B and C.</p>
+        <div class="mock-tabs" role="tablist" aria-label="Mock tests">
+          <button type="button" class="mock-tab active" data-test="1">SHUFFLED MOCK TEST 1</button>
+          <button type="button" class="mock-tab" data-test="2">SHUFFLED MOCK TEST 2</button>
+          <button type="button" class="mock-tab" data-test="3">SHUFFLED MOCK TEST 3</button>
+          <button type="button" class="mock-tab" data-test="4">SHUFFLED MOCK TEST 4</button>
+          <button type="button" class="mock-tab original-tab" data-test="original">PREVIOUS MOCK TEST</button>
+        </div>
+        <div class="mock-description" id="mockDescription">
+          <h3>SHUFFLED MOCK TEST 1</h3>
+          <p>145 questions · Section A: 20 · Section B: 50 · Section C: 75 · Duration: 3 hours</p>
+          <p>Question order is shuffled while section limits and marking remain unchanged.</p>
+        </div>
+        <button class="proceed" type="button" id="selectMockProceed">CONTINUE TO INSTRUCTIONS</button>
+      </main>
+    </section>
+
     <section id="instructionPage" class="page">
         <main class="instructions">
             <h2>Please read the instructions carefully</h2>
@@ -808,7 +842,7 @@
                 <li>Use the question palette to jump directly to any question. The palette indicates not visited, not answered, answered, and marked-for-review states.</li>
                 <li>Once the maximum attempt limit of a section is reached, you can still change or clear already answered questions, but you cannot answer a new question in that section unless an existing answer is cleared.</li>
             </ol>
-            <h3>Important:</h3><p>This is a practice interface. The question bank initially contains editable sample/placeholder questions. Replace the question data in the <code>QUESTION_BANK</code> array in this HTML file before publishing a real test.</p>
+            <h3>Important:</h3><p>Four shuffled practice tests are available in addition to the preserved Previous Mock Test. Each shuffled test contains 145 answer-keyed questions across Sections A, B and C. Results include question-wise answer review.</p>
             <label style="display:flex;gap:10px;align-items:flex-start;margin-top:24px"><input type="checkbox" id="agree" checked> I have read and understood the instructions and agree to proceed with this mock test.</label>
             <button class="proceed" id="proceedBtn">PROCEED</button>
         </main>
@@ -872,19 +906,198 @@
     <script>
         // Replace this array with your own question bank. IDs are global question numbers (1–145).
         // Example: {id:1, section:"A", text:"Question text?", options:["A","B","C","D"], answer:0}
-        const QUESTION_BANK = [
-        {id:1,section:"A",text:"The graph shows how the rate of flow of a liquid changes with time. Calculate the average flow rate over the 10-second interval.",options:["7.2 mL/s","8.0 mL/s","8.8 mL/s","10.4 mL/s"],answer:2,graph:"flow-rate"},
-        ...Array.from({length:144},(_,i)=>({
-          id:i+2,section:i+2<=20?"A":i+2<=70?"B":"C",
-          ...(i===0?{text:"A precious stone breaks into four pieces having weights in the proportion 1:2:3:4. The value of such a stone is proportional to the square of its weight. What is the percentage loss in value incurred due to breaking?",options:["0%","30%","70%","90%"],answer:2}:
-          i===1?{text:"Consider the following statements: All P are Q. Some Q are R. No R is S. Some P are S. Which of the following is necessarily true?",options:["Some Q are not R.","Some Q are S.","All Q are P.","No P is R."],answer:0}:
-          i===2?{text:"A laboratory has three experimental groups A, B and C. A contains twice as many samples as B. C contains 20% more samples than A. The total number of samples is 132. What is the number of samples in group B?",options:["20","22","24","30"],answer:2}:
-          i===3?{text:"If x + 1/x = 5, calculate x² + 1/x².",options:["21","23","25","27"],answer:1}:
-          {text:`Practice question ${i+2}: Replace this placeholder with your CSIR-NET / DBT Life Sciences or Biotechnology question.`,options:["Option A","Option B","Option C","Option D"],answer:null})
-        }))
+
+        const ORIGINAL_QUESTION_BANK = [
+          {id:1,section:"A",text:"The graph shows how the rate of flow of a liquid changes with time. Calculate the average flow rate over the 10-second interval.",options:["7.2 mL/s","8.0 mL/s","8.8 mL/s","10.4 mL/s"],answer:2,graph:"flow-rate"},
+          ...Array.from({length:144},(_,i)=>({id:i+2,section:i+2<=20?"A":i+2<=70?"B":"C",
+            text:i===0?"A precious stone breaks into four pieces having weights in the proportion 1:2:3:4. The value of the stone is proportional to the square of its weight. What is the percentage loss in value?":
+            i===1?"Consider: All P are Q; some Q are R; no R is S; some P are S. Which conclusion is necessarily true?":
+            i===2?"A laboratory has three groups A, B and C. A has twice as many samples as B. C has 20% more samples than A. The total is 132. Find B.":
+            i===3?"If x + 1/x = 5, calculate x² + 1/x².":`Practice question ${i+2}: Replace this placeholder with a question from the original question bank.`,
+            options:i===0?["0%","30%","70%","90%"]:i===1?["Some Q are not R.","Some Q are S.","All Q are P.","No P is R."]:i===2?["20","22","24","30"]:i===3?["21","23","25","27"]:["Option A","Option B","Option C","Option D"],
+            answer:i===0?2:i===1?0:i===2?2:i===3?1:null}))
         ];
+
+        // A self-contained, answer-keyed practice pool. The four new tests shuffle this pool
+        // independently by section; the existing/original mock test remains untouched.
+        function buildPracticePool(){
+          const pool=[];
+          const add=(section,text,options,answer,explain="")=>pool.push({id:pool.length+1,section,text,options,answer,explain});
+          const A=[
+            ["A quantity increases from 40 to 50. What is the percentage increase?",["10%","20%","25%","30%"],2,"Increase = 10; (10/40)×100 = 25%."],
+            ["The mean of five observations is 12. If four sum to 43, find the fifth.",["15","16","17","18"],2,"Total = 5×12 = 60; fifth = 60−43 = 17."],
+            ["A train travels 180 km in 3 hours. Its average speed is:",["45 km/h","50 km/h","60 km/h","75 km/h"],2,"Speed = distance/time = 60 km/h."],
+            ["If 3x − 7 = 20, what is x?",["7","8","9","10"],2,"3x = 27, so x = 9."],
+            ["A bag has 3 red and 5 blue balls. Probability of drawing a red ball is:",["3/5","5/8","3/8","1/8"],2,"Favourable outcomes / total outcomes = 3/8."],
+            ["Find the next number: 2, 6, 12, 20, 30, …",["36","40","42","44"],2,"Terms are n(n+1); next is 6×7 = 42."],
+            ["A value is first increased by 10% and then decreased by 10%. Net change is:",["0%","1% decrease","1% increase","2% decrease"],1,"1.1×0.9 = 0.99, a 1% decrease."],
+            ["The ratio of two numbers is 3:5 and their sum is 64. The smaller number is:",["18","21","24","30"],2,"8 parts = 64; 3 parts = 24."],
+            ["If the median of 3, 7, 9, 11, 15 is considered, its value is:",["7","9","11","15"],1,"The middle ordered observation is 9."],
+            ["A die is rolled once. Probability of obtaining an even number is:",["1/6","1/3","1/2","2/3"],2,"Three of six outcomes are even."],
+            ["If 12 workers complete a task in 10 days, how many days would 15 workers take at the same rate?",["6","8","10","12"],1,"Work is constant: 12×10/15 = 8 days."],
+            ["The simple interest on ₹2,000 at 5% per annum for 2 years is:",["₹100","₹150","₹200","₹250"],2,"SI = PRT/100 = ₹200."],
+            ["Solve: 2(x + 3) = 18.",["4","5","6","7"],2,"2x+6=18, hence x=6."],
+            ["A number is divisible by both 2 and 3. It must be divisible by:",["4","5","6","9"],2,"Divisibility by 2 and 3 implies divisibility by 6."],
+            ["The area of a rectangle of length 12 cm and breadth 5 cm is:",["17 cm²","34 cm²","60 cm²","120 cm²"],2,"Area = length×breadth = 60 cm²."],
+            ["A coin is tossed twice. Probability of exactly one head is:",["1/4","1/2","3/4","1"],1,"HT and TH are 2 of 4 equally likely outcomes."],
+            ["If x:y = 4:7 and y = 35, x equals:",["15","18","20","24"],2,"One ratio unit = 5; x = 20."],
+            ["The average of 8, 10, 12 and 14 is:",["10","11","12","13"],1,"Sum 44 divided by 4 = 11."],
+            ["A shop gives 15% discount on ₹800. The selling price is:",["₹620","₹660","₹680","₹700"],2,"Discount = ₹120; selling price = ₹680."],
+            ["If the circumference of a circle is 2πr, its diameter is:",["r","2r","πr","r/2"],1,"Diameter is twice the radius."]
+          ];
+          A.forEach(q=>add("A",...q));
+          const B=[
+            ["Which organelle is the principal site of oxidative phosphorylation in eukaryotic cells?",["Golgi apparatus","Mitochondrion","Lysosome","Peroxisome"],1,"The inner mitochondrial membrane contains the electron transport chain and ATP synthase."],
+            ["The enzyme that synthesizes RNA using DNA as a template is:",["DNA ligase","RNA polymerase","Reverse transcriptase","DNA primase"],1,"RNA polymerase catalyses transcription."],
+            ["Which phase of the cell cycle is characterized by DNA replication?",["G1","S","G2","M"],1,"DNA synthesis occurs during S phase."],
+            ["A codon is a sequence of how many nucleotides?",["Two","Three","Four","Six"],1,"The genetic code is read in triplet codons."],
+            ["Which amino acid commonly initiates translation in prokaryotes?",["Methionine","N-formylmethionine","Tryptophan","Valine"],1,"Bacterial translation typically initiates with N-formylmethionine."],
+            ["The major structural component of the plant cell wall is:",["Chitin","Cellulose","Peptidoglycan","Glycogen"],1,"Cellulose microfibrils provide tensile strength."],
+            ["Which molecule acts as the primary electron donor in photosystem II?",["NADPH","Water","Oxygen","Carbon dioxide"],1,"Water is oxidized at the oxygen-evolving complex."],
+            ["The Calvin cycle takes place in the:",["Thylakoid lumen","Stroma","Intermembrane space","Cytosol"],1,"Carbon fixation enzymes are located in the chloroplast stroma."],
+            ["Which immunoglobulin class can cross the placenta efficiently?",["IgA","IgE","IgG","IgM"],2,"Maternal IgG crosses the placenta via Fc receptors."],
+            ["The classical complement pathway is commonly initiated by:",["Antigen-bound antibody","LPS alone","Interferon","Histamine"],0,"C1 binds to antibody in immune complexes."],
+            ["Which cell type is primarily responsible for antibody secretion?",["Cytotoxic T cell","Plasma cell","Neutrophil","NK cell"],1,"Activated B cells differentiate into antibody-secreting plasma cells."],
+            ["A competitive inhibitor generally:",["Decreases Km and Vmax","Increases apparent Km without changing Vmax","Decreases Vmax only","Increases Vmax"],1,"Competitive inhibitor raises apparent Km; Vmax can be reached at high substrate."],
+            ["Which DNA repair pathway removes bulky UV-induced pyrimidine dimers?",["Mismatch repair","Nucleotide excision repair","Base excision repair","Homologous recombination"],1,"Nucleotide excision repair removes helix-distorting lesions."],
+            ["The lac operon is most strongly expressed when:",["Glucose high, lactose absent","Glucose low, lactose present","Both sugars absent","Glucose high, lactose present"],1,"Low glucose raises cAMP-CAP activation and lactose removes repression."],
+            ["Which molecule is the final electron acceptor in aerobic respiration?",["Nitrate","Oxygen","Pyruvate","NAD+"],1,"Oxygen is reduced to water at complex IV."],
+            ["In eukaryotes, most rRNA is transcribed in the:",["Nucleolus","Golgi","Lysosome","Centrosome"],0,"The nucleolus is the main site of rRNA synthesis and ribosome assembly."],
+            ["Which cytoskeletal component forms the mitotic spindle?",["Actin filaments","Microtubules","Intermediate filaments","Collagen"],1,"Spindle fibres are composed of tubulin microtubules."],
+            ["The plant hormone most closely associated with stomatal closure during water stress is:",["Auxin","Gibberellin","Abscisic acid","Cytokinin"],2,"ABA promotes guard-cell responses that close stomata."],
+            ["Nitrogen fixation converts atmospheric nitrogen mainly into:",["Nitrate","Ammonia","Nitrite","Nitrous oxide"],1,"Nitrogenase reduces N₂ to ammonia."],
+            ["Which ecological interaction benefits one species while harming the other?",["Mutualism","Commensalism","Parasitism","Neutralism"],2,"The parasite benefits at the host's expense."],
+            ["A population's carrying capacity is conventionally represented by:",["r","K","N₀","λ"],1,"K is the maximum sustainable population size under given conditions."],
+            ["The Hardy–Weinberg genotype frequency of a heterozygote is:",["p²","q²","2pq","p+q"],2,"For two alleles, heterozygote frequency is 2pq."],
+            ["Which technique separates proteins primarily by molecular mass under denaturing conditions?",["Agarose electrophoresis","SDS-PAGE","Southern blot","ELISA"],1,"SDS confers a near-uniform charge-to-mass ratio."],
+            ["PCR amplification requires a thermostable:",["Ligase","DNA polymerase","RNA polymerase","Restriction enzyme"],1,"A thermostable DNA polymerase extends primers during cycling."],
+            ["In a western blot, the target protein is detected using:",["DNA probe","Antibody","RNA primer","Fluorescent nucleotide"],1,"Antibodies recognize the protein of interest."],
+            ["Which microscopy method is best suited for imaging fluorescently labelled proteins in living cells?",["Bright-field only","Fluorescence microscopy","Scanning electron microscopy","TEM"],1,"Fluorescence microscopy detects emitted light from fluorophores."],
+            ["The main function of telomerase is to:",["Remove introns","Extend chromosome ends","Join Okazaki fragments","Unwind DNA"],1,"Telomerase adds repetitive sequences to chromosome termini."],
+            ["Which molecule is directly produced by the citric acid cycle as a reduced electron carrier?",["ATP only","NADH","O₂","Glucose"],1,"Several dehydrogenase steps reduce NAD+ to NADH."],
+            ["A frameshift mutation is commonly caused by:",["Base substitution only","Insertion or deletion not in multiples of three","Silent substitution","Chromosome inversion only"],1,"Non-triplet indels alter the downstream reading frame."],
+            ["Which plant tissue transports sugars from source to sink?",["Xylem","Phloem","Epidermis","Cork"],1,"Phloem transports photoassimilates."],
+            ["Which blood component is primarily involved in clot formation?",["Erythrocyte","Platelet","Eosinophil","Albumin"],1,"Platelets aggregate and support coagulation."],
+            ["The functional unit of the kidney is the:",["Alveolus","Neuron","Nephron","Villus"],2,"Each nephron filters blood and modifies the filtrate."],
+            ["Which part of a neuron usually receives synaptic input?",["Axon terminal","Dendrite","Myelin sheath","Node of Ranvier"],1,"Dendrites are major receptive structures."],
+            ["Which process produces genetically distinct haploid cells?",["Mitosis","Meiosis","Binary fission","Endoreduplication"],1,"Meiosis includes recombination and chromosome segregation."],
+            ["A restriction endonuclease recognizes a specific:",["Amino-acid motif","DNA sequence","Lipid domain","RNA cap"],1,"Restriction enzymes bind defined DNA recognition sites."],
+            ["Which molecule is the universal energy currency of cells?",["cAMP","ATP","NADPH","CoA"],1,"ATP couples energy-releasing and energy-requiring reactions."],
+            ["The main role of the Golgi apparatus is:",["ATP synthesis","Protein modification and sorting","DNA replication","Fatty-acid oxidation"],1,"Golgi cisternae process and sort proteins and lipids."],
+            ["Which organism is a classic model for eukaryotic cell-cycle genetics?",["Escherichia coli","Saccharomyces cerevisiae","Bacteriophage T4","Plasmodium vivax"],1,"Budding yeast has been central to cell-cycle discovery."],
+            ["In an enzyme-catalysed reaction, the activation energy is:",["Increased","Lowered","Unchanged by enzyme","Equal to ΔG"],1,"Enzymes stabilize transition states and lower activation energy."],
+            ["Which statistical measure describes dispersion around the mean in squared units?",["Standard deviation","Variance","Median","Mode"],1,"Variance is the mean squared deviation from the mean."],
+            ["Which biodiversity index incorporates both species richness and evenness?",["Shannon index","Jaccard index only","Species count only","Simpson dominance only"],0,"Shannon entropy reflects richness and relative abundances."],
+            ["A keystone species is one that:",["Is always most abundant","Has a disproportionately large ecological effect","Is always invasive","Occurs only in deserts"],1,"Its ecological influence is large relative to its abundance."],
+            ["Which process moves water across a selectively permeable membrane down water potential?",["Active transport","Osmosis","Endocytosis","Facilitated diffusion of ions"],1,"Osmosis is net water movement down water potential."],
+            ["The immediate product of transcription is:",["A polypeptide","An RNA molecule","A lipid","A polysaccharide"],1,"RNA is synthesized from a DNA template."],
+            ["Which receptor is directly associated with G-protein signalling?",["GPCR","Nuclear steroid receptor","Voltage-gated channel","Ribosome"],0,"GPCRs activate heterotrimeric G proteins."],
+            ["Which molecule stores hereditary information in most cellular organisms?",["DNA","ATP","Cellulose","Triglyceride"],0,"DNA is the principal genetic material in cellular life."],
+            ["The site of translation in a cell is the:",["Ribosome","Nucleolus only","Peroxisome","Cent centriole"],0,"Ribosomes synthesize polypeptides from mRNA."],
+            ["Which process generates ATP directly from a proton gradient?",["Chemiosmosis","Glycolysis only","Transamination","Beta oxidation"],0,"ATP synthase uses proton-motive force."],
+            ["Which population parameter measures births per individual per unit time?",["Mortality rate","Per-capita birth rate","Carrying capacity","Immigration count"],1,"Per-capita birth rate is births normalized by population size and time."],
+            ["Which assay is commonly used to quantify DNA concentration by absorbance?",["A260 measurement","A280 only","Bradford assay","Hemagglutination"],0,"Nucleic acids absorb UV light near 260 nm."]
+          ];
+          B.forEach(q=>add("B",...q));
+          const C=[
+            ["A sample has 40 cells in G1 and 60 cells in S phase. What fraction is in S phase?",["0.40","0.50","0.60","0.75"],2,"60/(40+60) = 0.60."],
+            ["A population rises from 100 to 200 individuals in one generation. The fold change is:",["0.5","1","2","4"],2,"200/100 = 2-fold."],
+            ["An enzyme has Vmax = 100 units and Km = 5 mM. At [S] = 5 mM, the Michaelis–Menten rate is:",["25","50","75","100"],1,"At [S]=Km, v=Vmax/2."],
+            ["In a test cross Aa × aa, the expected proportion of recessive-phenotype offspring is:",["0","1/4","1/2","3/4"],2,"Half the offspring are aa."],
+            ["A solution is diluted from 1 M to 0.1 M. The dilution factor is:",["2","5","10","100"],2,"The concentration decreases tenfold."],
+            ["A researcher observes 18 successes in 30 trials. The observed proportion is:",["0.30","0.50","0.60","0.80"],2,"18/30 = 0.60."],
+            ["A DNA fragment of 1,000 bp is cut into 600 bp and 400 bp fragments. The number of cuts in a linear molecule is:",["One","Two","Three","Four"],0,"One double-strand cut produces two fragments."],
+            ["If allele frequency p=0.7, q=0.3, the expected heterozygote frequency is:",["0.09","0.21","0.42","0.49"],2,"2pq = 2×0.7×0.3 = 0.42."],
+            ["A treatment group mean is 15 and control mean is 10. The relative increase is:",["25%","33.3%","50%","66.7%"],2,"(15−10)/10 ×100 = 50%."],
+            ["A 2-fold serial dilution is performed three times from 1 mg/mL. Final concentration is:",["0.5","0.25","0.125","0.0625 mg/mL"],2,"1/2³ = 0.125 mg/mL."],
+            ["A reaction consumes 24 μmol substrate in 6 minutes. Average rate is:",["2","3","4","6 μmol/min"],2,"24/6 = 4 μmol/min."],
+            ["A dataset has mean 20 and standard deviation 4. The coefficient of variation is:",["5%","10%","20%","25%"],2,"CV = (4/20)×100 = 20%."],
+            ["In a 2×2 contingency table, expected frequency is calculated as:",["Row total × column total / grand total","Grand total / row total","Observed × grand total","Row total + column total"],0,"Expected count = (row total × column total)/grand total."],
+            ["If a p-value is 0.03 and α=0.05, the result is conventionally:",["Not significant","Statistically significant","Proof of causation","A 3% effect size"],1,"0.03 is below the 0.05 threshold."],
+            ["A 95% confidence interval for a mean is 12–18. The point estimate is:",["12","15","18","30"],1,"The midpoint is (12+18)/2 = 15."],
+            ["A species has 25 individuals in a community of 100. Its relative abundance is:",["0.10","0.20","0.25","0.40"],2,"25/100 = 0.25."],
+            ["Two communities share 6 species; their union contains 10 species. Jaccard similarity is:",["0.4","0.5","0.6","0.8"],2,"J = shared/union = 6/10 = 0.6."],
+            ["A sample's absorbance doubles within the linear range of Beer–Lambert law. Concentration:",["Halves","Doubles","Remains constant","Quadruples"],1,"Absorbance is proportional to concentration at fixed path length."],
+            ["A 500-bp PCR product is amplified for 4 ideal cycles. The theoretical number of copies from one template is:",["4","8","16","32"],2,"Ideal doubling gives 2⁴ = 16 copies."],
+            ["A culture starts at 2×10⁵ cells and doubles twice. Final cell number is:",["4×10⁵","6×10⁵","8×10⁵","1.6×10⁶"],2,"Two doublings multiply by four."],
+            ["A drug concentration falls from 80 to 40 mg/L in 2 hours. Assuming first-order elimination, the half-life is:",["1 h","2 h","4 h","8 h"],1,"The concentration halves in 2 hours."],
+            ["A cross yields 75% dominant phenotype. A likely monohybrid genotype cross is:",["AA×aa","Aa×Aa","aa×aa","Aa×aa"],1,"Aa×Aa gives 3:1 phenotype ratio."],
+            ["If 9 of 60 plants show a recessive trait, the observed frequency is:",["0.05","0.10","0.15","0.20"],2,"9/60 = 0.15."],
+            ["A microscope image scale indicates 2 cm for an actual 100 μm. Magnification is:",["20×","100×","200×","2,000×"],2,"2 cm = 20,000 μm; 20,000/100 = 200×."],
+            ["A test has sensitivity 90% and specificity 80%. Sensitivity refers to:",["True-negative rate","True-positive rate","False-positive rate","Prevalence"],1,"Sensitivity is the proportion of diseased individuals testing positive."],
+            ["If 12 out of 48 sampled organisms are infected, prevalence is:",["12%","20%","25%","40%"],2,"12/48 = 25%."],
+            ["A reaction's rate rises from 5 to 15 units when enzyme concentration triples. This is:",["No change","Twofold rise","Threefold rise","Ninefold rise"],2,"Under substrate-saturating conditions, rate is proportional to enzyme concentration."],
+            ["A 1:4 dilution followed by a 1:5 dilution gives an overall dilution of:",["1:9","1:20","1:25","1:40"],1,"Multiply dilution denominators: 4×5 = 20."],
+            ["A plant's height increases from 20 cm to 26 cm. Percentage increase is:",["20%","25%","30%","35%"],2,"6/20×100 = 30%."],
+            ["A sample mean is 50, standard error is 2. An approximate 95% interval using 1.96 SE is:",["46.08–53.92","48–52","40–60","45–55"],0,"50 ± 1.96×2 = 46.08 to 53.92."],
+            ["A chi-square statistic is 8.0 with 1 degree of freedom. At 0.05 level (critical ≈3.84), the result is:",["Not significant","Significant","Always causal","Impossible to interpret"],1,"8.0 exceeds 3.84."],
+            ["In a logistic growth model, population growth slows as N approaches:",["Zero","K","r","2K"],1,"Density dependence reduces growth near carrying capacity K."],
+            ["If a substrate concentration equals 3Km, the Michaelis–Menten velocity is:",["0.25 Vmax","0.50 Vmax","0.75 Vmax","0.90 Vmax"],2,"v/Vmax = 3/(1+3) = 0.75."],
+            ["A solution contains 0.2 mol solute in 0.5 L. Molarity is:",["0.1 M","0.2 M","0.4 M","2.5 M"],2,"M = 0.2/0.5 = 0.4 M."],
+            ["A species count increases from 8 to 12. The absolute increase is:",["2","3","4","50"],2,"12−8 = 4 species."],
+            ["If 40% of 250 reads map to a gene, mapped reads equal:",["40","80","100","125"],2,"0.40×250 = 100."],
+            ["A 10 μL sample is added to 90 μL buffer. The sample fraction is:",["1/2","1/5","1/10","1/20"],2,"10 μL in 100 μL total = 1/10."],
+            ["A population has 30 males and 70 females. Male proportion is:",["0.30","0.43","0.70","0.75"],0,"30/100 = 0.30."],
+            ["A gene is expressed in 45 of 60 samples. Expression frequency is:",["25%","60%","75%","90%"],2,"45/60 = 0.75."],
+            ["The ratio 2:3:5 corresponds to what fraction for the third category?",["0.2","0.3","0.5","0.6"],2,"Total parts = 10; third category = 5/10."],
+            ["A 400-bp fragment migrates twice as far as a 800-bp fragment in an agarose gel. This is consistent with:",["Smaller DNA migrating farther","Larger DNA migrating farther","Equal size","DNA mass not affecting migration"],0,"Smaller fragments generally migrate faster/farther through the gel."],
+            ["A control has 100 units and treatment has 75 units. The reduction is:",["15%","20%","25%","30%"],2,"(100−75)/100×100 = 25%."],
+            ["In a sample of 200, 30 individuals are juveniles. Juvenile percentage is:",["10%","15%","20%","30%"],1,"30/200×100 = 15%."],
+            ["If the standard deviation is 3, variance is:",["3","6","9","12"],2,"Variance is the square of standard deviation."],
+            ["A pH change from 7 to 6 represents hydrogen ion concentration that is:",["Half","Twice","Ten times","One hundred times"],2,"A one-unit pH decrease means tenfold higher [H+]."],
+            ["A sample contains 5 mg protein in 2 mL. Concentration is:",["1.5 mg/mL","2 mg/mL","2.5 mg/mL","10 mg/mL"],2,"5/2 = 2.5 mg/mL."],
+            ["A population doubles every 5 years. Starting from 1,000, after 10 years it is:",["2,000","3,000","4,000","5,000"],2,"Two doublings: 1,000×2² = 4,000."],
+            ["A 1 kb DNA ladder band is 1,000 bp. A band at 0.5 kb is:",["250 bp","500 bp","1,500 bp","2,000 bp"],1,"0.5 kb = 500 bp."],
+            ["If 4 of 20 replicates fail quality control, the pass rate is:",["20%","40%","80%","90%"],2,"16/20 = 80% pass."],
+            ["A test statistic is 2.4 and the two-sided critical value is 1.96. The null hypothesis is:",["Not rejected","Rejected at the stated level","Proven true","Unrelated to data"],1,"The absolute test statistic exceeds the critical value."],
+            ["A community has species proportions 0.5 and 0.5. Shannon diversity (natural log) is approximately:",["0.00","0.50","0.69","1.00"],2,"H′ = −2(0.5 ln 0.5) = ln 2 ≈ 0.693."],
+            ["If 3 mL stock is made up to 30 mL total, the stock fraction is:",["1/3","1/5","1/10","1/30"],2,"3/30 = 1/10."],
+            ["A plant sample has 12 leaves with mean area 5 cm². Total leaf area is:",["17 cm²","50 cm²","60 cm²","120 cm²"],2,"12×5 = 60 cm²."],
+            ["A 20% solution contains 20 g solute per:",["10 mL","50 mL","100 mL","1 L"],2,"For w/v percentage, 20 g per 100 mL solution."],
+            ["If a reaction rate is 6 μmol/min for 5 min, total product formed is:",["11 μmol","25 μmol","30 μmol","60 μmol"],2,"6×5 = 30 μmol."],
+            ["A data set has 9 values and one extreme outlier. Which measure is generally more robust?",["Mean","Median","Range","Variance"],1,"Median is less sensitive to extreme values."],
+            ["If a 1:10 dilution is plated and 80 colonies grow from 0.1 mL, original concentration is:",["8×10² CFU/mL","8×10³ CFU/mL","8×10⁴ CFU/mL","8×10⁵ CFU/mL"],1,"80/(0.1×0.1) = 8,000 CFU/mL = 8×10³ CFU/mL."],
+            ["A treatment increases mean from 20 to 24. Fold change is:",["1.1","1.2","1.4","2.0"],1,"24/20 = 1.2."],
+            ["A 3:1 phenotype ratio among 80 offspring predicts recessive offspring number:",["10","20","40","60"],1,"One-quarter of 80 = 20."],
+            ["If 2n=16, the haploid chromosome number is:",["4","8","16","32"],1,"n is half of 2n."],
+            ["A 25% increase from 80 gives:",["90","95","100","105"],2,"80×1.25 = 100."],
+            ["The probability of two independent events with probabilities 0.5 and 0.2 both occurring is:",["0.1","0.2","0.3","0.7"],0,"Multiply independent probabilities: 0.5×0.2 = 0.1."],
+            ["If 60% of 150 cells are viable, viable cell count is:",["60","75","90","120"],2,"0.60×150 = 90."],
+            ["A 2 mM solution is diluted fivefold. Final concentration is:",["0.2 mM","0.4 mM","1 mM","10 mM"],1,"2/5 = 0.4 mM."],
+            ["In a line graph, a slope of 4 units per minute indicates:",["Intercept","Rate of change","Variance","Sample size"],1,"Slope quantifies change in y per unit change in x."],
+            ["If observed and expected frequencies are identical, chi-square is:",["0","1","2","Undefined"],0,"Each (O−E)²/E term is zero."],
+            ["A 10% mortality in 300 organisms corresponds to:",["3","10","30","90"],2,"0.10×300 = 30."],
+            ["A sample has 6 species with equal abundance. Pielou evenness is:",["0","0.5","1","6"],2,"Equal abundances give maximum evenness J′=1."],
+            ["If 15 μg RNA is dissolved in 3 μL, concentration is:",["3 μg/μL","5 μg/μL","12 μg/μL","45 μg/μL"],1,"15/3 = 5 μg/μL."],
+            ["A 1:2:1 genotype ratio in 100 progeny predicts heterozygotes:",["25","50","75","100"],1,"Half the progeny are heterozygous."],
+            ["If the mean is 10 and each observation is increased by 3, new mean is:",["10","13","30","33"],1,"Adding a constant shifts the mean by that constant."],
+            ["A sample's median is 8. Adding a very large maximum value will usually:",["Always double median","Have little effect on median","Make median zero","Make variance zero"],1,"Median is robust to an extreme value."],
+            ["If 24 of 40 samples are positive, the positive fraction is:",["0.4","0.5","0.6","0.8"],2,"24/40 = 0.6."],
+            ["A 5-fold increase from 12 gives:",["17","30","48","60"],3,"5×12 = 60."],
+            ["A 100 bp ladder interval corresponds to:",["100 base pairs","100 amino acids","100 kilodaltons","100 codons"],0,"bp denotes base pairs."],
+            ["A two-tailed test at α=0.05 allocates probability to each tail of:",["0.01","0.025","0.05","0.10"],1,"The total 0.05 is split equally between two tails."],
+            ["A population declines from 500 to 400. Percentage decline is:",["10%","15%","20%","25%"],2,"100/500×100 = 20%."],
+            ["If a 1 mL sample is diluted to 100 mL, dilution is:",["1:10","1:50","1:100","1:1,000"],2,"One part in 100 total parts."],
+            ["A protein of 50 kDa is:",["50 Da","500 Da","50,000 Da","500,000 Da"],2,"1 kDa = 1,000 Da."],
+            ["If 5 of 25 observations are missing, the missing fraction is:",["0.1","0.2","0.25","0.5"],1,"5/25 = 0.2."],
+            ["A 4% increase in 250 equals an absolute increase of:",["4","8","10","25"],2,"0.04×250 = 10."],
+            ["In a randomized experiment, randomization primarily helps to:",["Guarantee significance","Reduce systematic allocation bias","Increase sample size","Eliminate all error"],1,"Random assignment balances confounders in expectation."],
+            ["A confidence interval becomes narrower when, other factors fixed:",["Sample size increases","Sample size decreases","Variability increases","Confidence level increases"],0,"Larger samples reduce standard error."],
+            ["If a 1:1 mixture has 10 mL of component A, total mixture volume is:",["10 mL","15 mL","20 mL","30 mL"],2,"Equal parts means component A is half the total."],
+            ["A 90% survival rate among 500 organisms gives survivors:",["45","90","450","490"],2,"0.9×500 = 450."],
+            ["If two independent probabilities are 0.3 and 0.4, probability neither occurs is:",["0.12","0.30","0.42","0.70"],2,"(1−0.3)(1−0.4)=0.7×0.6=0.42."],
+            ["A line of best fit has R²=0.81. The model explains approximately:",["18%","19%","81%","90%"],2,"R² is the proportion of variance explained by the fitted model."],
+            ["A 2.5-fold increase from 40 equals:",["60","80","100","120"],2,"2.5×40 = 100."]
+          ];
+          C.slice(0,75).forEach(q=>add("C",...q));
+          return pool;
+        }
+        const PRACTICE_QUESTION_BANK = buildPracticePool();
+        let ACTIVE_QUESTION_BANK = ORIGINAL_QUESTION_BANK;
+        let selectedMock = "1";
         const CONFIG={A:{start:1,end:20,max:15,correct:2,wrong:-0.5},B:{start:21,end:70,max:35,correct:2,wrong:-0.5},C:{start:71,end:145,max:25,correct:4,wrong:-1}};
         const state={current:1,answers:{},marked:{},visited:{},remaining:10800,finished:false};
+        let candidateDisplayName="Candidate";
         const $=id=>document.getElementById(id);
         function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')}
 
@@ -1059,13 +1272,40 @@ $("adminSignOut").addEventListener("click", async () => {
 });
 
 function enterExamination(name) {
+  candidateDisplayName=name;
   $("candidateName").textContent = name;
-  showPage("instructionPage");
+  showPage("testSelectPage");
 }
+        function shuffleArray(arr,seed){
+          const out=arr.slice();let x=seed>>>0;
+          for(let i=out.length-1;i>0;i--){x=(1664525*x+1013904223)>>>0;const j=x%(i+1);[out[i],out[j]]=[out[j],out[i]]}
+          return out;
+        }
+        function selectMockTest(id){
+          selectedMock=String(id);
+          document.querySelectorAll(".mock-tab").forEach(b=>b.classList.toggle("active",b.dataset.test===selectedMock));
+          const title=selectedMock==="original"?"PREVIOUS MOCK TEST":`SHUFFLED MOCK TEST ${selectedMock}`;
+          $("mockDescription").innerHTML=selectedMock==="original"
+            ?`<h3>${title}</h3><p>Your previous mock-test question set is retained as it was.</p><p>Duration: 3 hours · Existing question order and content preserved.</p>`
+            :`<h3>${title}</h3><p>145 questions · Section A: 20 · Section B: 50 · Section C: 75 · Duration: 3 hours</p><p>Questions are shuffled independently within each section. The same full-length practice pool is reused in a different order across the four tests.</p>`;
+        }
+        document.querySelectorAll(".mock-tab").forEach(b=>b.addEventListener("click",()=>selectMockTest(b.dataset.test)));
+        $("selectMockProceed").addEventListener("click",()=>{
+          if(selectedMock==="original") ACTIVE_QUESTION_BANK=ORIGINAL_QUESTION_BANK;
+          else {
+            const bySection={A:PRACTICE_QUESTION_BANK.filter(q=>q.section==="A"),B:PRACTICE_QUESTION_BANK.filter(q=>q.section==="B"),C:PRACTICE_QUESTION_BANK.filter(q=>q.section==="C")};
+            const seed=Number(selectedMock)*7919;
+            const ordered=[...shuffleArray(bySection.A,seed),...shuffleArray(bySection.B,seed+101),...shuffleArray(bySection.C,seed+202)];
+            ACTIVE_QUESTION_BANK=ordered.map((q,i)=>({...q,id:i+1}));
+          }
+          state.current=1;state.answers={};state.marked={};state.visited={};state.remaining=10800;state.finished=false;
+          $("candidateName").textContent=candidateDisplayName;
+          showPage("instructionPage");
+        });
         $('proceedBtn').onclick=()=>{if(!$('agree').checked){alert('Please confirm that you have read the instructions.');return}showPage('examPage');render();startTimer()};
         function sectionOf(id){return id<=20?'A':id<=70?'B':'C'}
         function sectionCount(s){let c=0;for(let i=CONFIG[s].start;i<=CONFIG[s].end;i++)if(state.answers[i]!==undefined)c++;return c}
-        function question(id){return QUESTION_BANK[id-1]}
+        function question(id){return ACTIVE_QUESTION_BANK[id-1]}
         function status(id){if(state.answers[id]!==undefined&&state.marked[id])return'both';if(state.answers[id]!==undefined)return'answered';if(state.marked[id])return'marked';if(state.visited[id])return'notanswered';return'unvisited'}
         function render(){const q=question(state.current),s=sectionOf(state.current),cfg=CONFIG[s],answered=sectionCount(s),st=status(state.current);state.visited[state.current]=true;
         $('questionHeading').textContent='Question '+state.current;$('qNumber').textContent='Question '+state.current+'  |  Section '+s;$('sectionTag').textContent='SECTION '+s;$('qText').textContent=q.text;
@@ -1168,8 +1408,39 @@ function enterExamination(name) {
         document.addEventListener("keydown",e=>{if(e.key==="Escape")calcBackdrop.classList.remove("open")});
 
         function startTimer(){const tick=()=>{if(state.finished)return;const h=Math.floor(state.remaining/3600),m=Math.floor(state.remaining%3600/60),s=state.remaining%60;$('timer').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');if(state.remaining<=0){finish();return}state.remaining--;setTimeout(tick,1000)};tick()}
-        function finish(){if(state.finished)return;state.finished=true;let total=0,correct=0,wrong=0,unanswered=0,details='';for(const s of ['A','B','C']){const cfg=CONFIG[s];let c=0,w=0,u=0,score=0;for(let i=cfg.start;i<=cfg.end;i++){const ans=state.answers[i],key=question(i).answer;if(ans===undefined){u++;continue}if(key!==null&&key!==undefined&&ans===key){c++;score+=cfg.correct}else if(key!==null&&key!==undefined){w++;score+=cfg.wrong}else{u++}}total+=score;correct+=c;wrong+=w;unanswered+=u;details+=`<p><b>Section ${s}</b> — Correct: ${c}, Incorrect: ${w}, Unanswered/unkeyed: ${u}, Score: ${score.toFixed(2)}</p>`}
-        showPage('resultPage');$('resultGrid').innerHTML=`<div class="resultmetric">Total score<strong>${total.toFixed(2)}</strong></div><div class="resultmetric">Correct<strong>${correct}</strong></div><div class="resultmetric">Incorrect<strong>${wrong}</strong></div>`;$('resultDetails').innerHTML=details+'<p style="color:#667">Note: placeholder questions have no answer key and are counted as unkeyed. Add answer indices (0–3) in QUESTION_BANK to enable accurate scoring.</p>'}
+
+        function finish(){
+          if(state.finished)return;
+          state.finished=true;
+          let total=0,correct=0,wrong=0,unanswered=0,details="";
+          for(const s of ["A","B","C"]){
+            const cfg=CONFIG[s];let c=0,w=0,u=0,score=0;
+            for(let i=cfg.start;i<=cfg.end;i++){
+              const ans=state.answers[i],key=question(i).answer;
+              if(ans===undefined){u++;continue}
+              if(key!==null&&key!==undefined&&ans===key){c++;score+=cfg.correct}
+              else if(key!==null&&key!==undefined){w++;score+=cfg.wrong}
+              else u++;
+            }
+            total+=score;correct+=c;wrong+=w;unanswered+=u;
+            details+=`<p><b>Section ${s}</b> — Correct: ${c}, Incorrect: ${w}, Unanswered: ${u}, Score: ${score.toFixed(2)}</p>`;
+          }
+          let review=`<div class="review-list"><h3>Question-wise answer review</h3><p>Green = correct · Red = incorrect · Grey = unanswered</p>`;
+          for(let i=1;i<=145;i++){
+            const q=question(i),ans=state.answers[i],key=q.answer;
+            const isCorrect=ans!==undefined&&ans===key;
+            const cls=ans===undefined?"unanswered":isCorrect?"correct":"wrong";
+            const chosen=ans===undefined?"Not answered":q.options[ans];
+            const correctText=key===null||key===undefined?"Answer key unavailable":q.options[key];
+            review+=`<div class="review-item ${cls}"><b>Q${i}. ${q.text}</b><div style="margin-top:6px">Your answer: ${chosen}</div><div>Correct answer: ${correctText}</div><div class="statusline">${ans===undefined?"UNANSWERED":isCorrect?"CORRECT":"INCORRECT"} · ${ans===undefined?"0":isCorrect?`+${CONFIG[q.section].correct}`:CONFIG[q.section].wrong} marks</div>${q.explain?`<div class="explain">${q.explain}</div>`:""}</div>`;
+          }
+          review+="</div>";
+          showPage("resultPage");
+          $("resultGrid").innerHTML=`<div class="resultmetric">Total score<strong>${total.toFixed(2)}</strong></div><div class="resultmetric">Correct<strong>${correct}</strong></div><div class="resultmetric">Incorrect<strong>${wrong}</strong></div><div class="resultmetric">Unanswered<strong>${unanswered}</strong></div>`;
+          $("resultDetails").innerHTML=`<h3>${selectedMock==="original"?"Previous Mock Test":`Shuffled Mock Test ${selectedMock}`} — Result</h3>${details}${review}<button class="primary" type="button" id="returnTestSelect" style="margin-top:20px">BACK TO MOCK TESTS</button>`;
+          $("returnTestSelect").onclick=()=>{showPage("testSelectPage");selectMockTest(selectedMock)};
+        }
+
     </script>
 </body>
 </html>
