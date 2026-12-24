@@ -934,26 +934,26 @@
           const pool=[];
           const add=(section,text,options,answer,explain="")=>pool.push({id:pool.length+1,section,text,options,answer,explain});
           const A=[
-            ["A quantity increases from 40 to 50. What is the percentage increase?",["10%","20%","25%","30%"],2,"Increase = 10; (10/40)×100 = 25%."],
-            ["The mean of five observations is 12. If four sum to 43, find the fifth.",["15","16","17","18"],2,"Total = 5×12 = 60; fifth = 60−43 = 17."],
-            ["A train travels 180 km in 3 hours. Its average speed is:",["45 km/h","50 km/h","60 km/h","75 km/h"],2,"Speed = distance/time = 60 km/h."],
-            ["If 3x − 7 = 20, what is x?",["7","8","9","10"],2,"3x = 27, so x = 9."],
-            ["A bag has 3 red and 5 blue balls. Probability of drawing a red ball is:",["3/5","5/8","3/8","1/8"],2,"Favourable outcomes / total outcomes = 3/8."],
-            ["Find the next number: 2, 6, 12, 20, 30, …",["36","40","42","44"],2,"Terms are n(n+1); next is 6×7 = 42."],
-            ["A value is first increased by 10% and then decreased by 10%. Net change is:",["0%","1% decrease","1% increase","2% decrease"],1,"1.1×0.9 = 0.99, a 1% decrease."],
-            ["The ratio of two numbers is 3:5 and their sum is 64. The smaller number is:",["18","21","24","30"],2,"8 parts = 64; 3 parts = 24."],
-            ["If the median of 3, 7, 9, 11, 15 is considered, its value is:",["7","9","11","15"],1,"The middle ordered observation is 9."],
-            ["A die is rolled once. Probability of obtaining an even number is:",["1/6","1/3","1/2","2/3"],2,"Three of six outcomes are even."],
-            ["If 12 workers complete a task in 10 days, how many days would 15 workers take at the same rate?",["6","8","10","12"],1,"Work is constant: 12×10/15 = 8 days."],
-            ["The simple interest on ₹2,000 at 5% per annum for 2 years is:",["₹100","₹150","₹200","₹250"],2,"SI = PRT/100 = ₹200."],
-            ["Solve: 2(x + 3) = 18.",["4","5","6","7"],2,"2x+6=18, hence x=6."],
-            ["A number is divisible by both 2 and 3. It must be divisible by:",["4","5","6","9"],2,"Divisibility by 2 and 3 implies divisibility by 6."],
-            ["The area of a rectangle of length 12 cm and breadth 5 cm is:",["17 cm²","34 cm²","60 cm²","120 cm²"],2,"Area = length×breadth = 60 cm²."],
-            ["A coin is tossed twice. Probability of exactly one head is:",["1/4","1/2","3/4","1"],1,"HT and TH are 2 of 4 equally likely outcomes."],
-            ["If x:y = 4:7 and y = 35, x equals:",["15","18","20","24"],2,"One ratio unit = 5; x = 20."],
-            ["The average of 8, 10, 12 and 14 is:",["10","11","12","13"],1,"Sum 44 divided by 4 = 11."],
-            ["A shop gives 15% discount on ₹800. The selling price is:",["₹620","₹660","₹680","₹700"],2,"Discount = ₹120; selling price = ₹680."],
-            ["If the circumference of a circle is 2πr, its diameter is:",["r","2r","πr","r/2"],1,"Diameter is twice the radius."]
+            ["A population is monitored over six equal intervals. Counts are 100, 120, 150, 180, 210, 240. Between which consecutive intervals is the largest absolute increase?",["1–2","2–3","3–4","5–6"],1,"Increases are 20, 30, 30, 30, 30; therefore intervals 2–3, 3–4, 4–5 and 5–6 tie. This item has multiple correct choices and should be interpreted as such."],
+            ["A population time-series has counts at years 0, 1, 2, 3, 4: 80, 120, 180, 270, 405. Assuming exponential growth, what is the approximate per-year multiplicative growth factor?",["1.25","1.40","1.50","1.75"],2,"Each year the population is multiplied by 1.5."],
+            ["For a population graph with N(t)=500e^(0.2t), what is the instantaneous rate of change at t=0?",["20 individuals per unit time","100 individuals per unit time","250 individuals per unit time","500 individuals per unit time"],1,"dN/dt=0.2N; at N=500, the initial rate is 100."],
+            ["A population rises from 200 to 260 and then falls to 221. Relative to the initial population, the final change is:",["10.5% increase","10.5% decrease","5% increase","19.5% increase"],0,"221/200=1.105, hence 10.5% increase."],
+            ["Evaluate log₂(8)+log₃(27)−log₁₀(100).",["2","3","4","5"],2,"3+3−2=4."],
+            ["If logₐ(x)=2 and logₐ(y)=3, then logₐ(x²/y) equals:",["−1","0","1","7"],2,"2logₐx−logₐy=4−3=1. Correct option C."],
+            ["Which statement is logically equivalent to: 'If a sample is contaminated, the assay is invalid'?",["If the assay is valid, the sample is not contaminated","If the sample is not contaminated, the assay is valid","If the assay is invalid, the sample is contaminated","The sample is contaminated if and only if the assay is invalid"],0,"The contrapositive of C→I is not-I→not-C; equivalently, valid assay implies no contamination."],
+            ["All calibrated instruments are checked daily. Some instruments in Lab X are calibrated. Which conclusion necessarily follows?",["All instruments in Lab X are checked daily","Some instruments in Lab X are checked daily","No instrument in Lab X is checked daily","All checked instruments are calibrated"],1,"The calibrated subset is non-empty and each member is checked daily."],
+            ["A statement is: 'No statistically significant result is automatically biologically important.' Which inference is valid?",["A statistically significant result may or may not be biologically important","Every non-significant result is biologically important","Biological importance guarantees statistical significance","Statistical significance and biological importance are identical"],0,"The statement denies automatic implication, not all possible association."],
+            ["A researcher tests 12 hypotheses at α=0.05 independently. Under the global null, the probability of at least one false positive is approximately:",["5%","12%","46%","60%"],2,"1−(0.95)^12≈0.46."],
+            ["A right triangle has hypotenuse 13 cm and one leg 5 cm. The angle opposite the 5 cm side is θ. What is sin θ?",["5/13","12/13","5/12","12/5"],0,"Sine is opposite/hypotenuse = 5/13."],
+            ["If tan θ=3/4 for an acute angle, evaluate sin 2θ.",["7/25","12/25","24/25","1"],2,"Using a 3–4–5 triangle, sinθ=3/5 and cosθ=4/5; sin2θ=24/25."],
+            ["A ladder of length 10 m makes an angle of 60° with the horizontal. The height reached on a vertical wall is:",["5 m","5√3 m","10√3 m","20 m"],1,"Height=10sin60°=5√3 m."],
+            ["A circle is inscribed in a square of side 10 cm. What is the area of the region inside the square but outside the circle?",["100−10π","100−25π","100−50π","100−100π"],1,"The circle radius is 5; area difference=100−25π."],
+            ["A triangle has sides 5, 12 and 13. Its inradius is:",["1","2","2.5","3"],1,"Area=30 and semiperimeter=15; r=Area/s=2."],
+            ["Two fair dice are rolled. Given that their sum is even, what is the probability that both outcomes are even?",["1/4","1/3","1/2","2/3"],2,"Even sum occurs for even-even or odd-odd (18 outcomes); even-even gives 9, so probability 1/2."],
+            ["A diagnostic test has sensitivity 90% and specificity 80%. Disease prevalence is 10%. What is P(disease | positive)?",["1/3","1/2","2/3","9/10"],0,"PPV=(0.9×0.1)/[(0.9×0.1)+(0.2×0.9)]=1/3."],
+            ["A committee of 3 is selected from 5 researchers, including exactly 2 biologists and 1 statistician. There are 4 biologists and 3 statisticians. Number of possible committees:",["12","18","24","36"],1,"Choose(4,2)×Choose(3,1)=6×3=18. Correct option B."],
+            ["A research group observes an association between exposure and outcome. Which design most directly reduces confounding by measured and unmeasured baseline factors?",["Randomized controlled allocation","Increasing the number of outcome variables","Selecting only participants with the outcome","Replacing controls with historical averages"],0,"Randomization balances confounders in expectation."],
+            ["A study reports p=0.03 and a 95% confidence interval for a mean difference of [0.2, 4.8]. Which interpretation is correct?",["The interval excludes zero and is consistent with a statistically significant positive difference at the 5% level","There is a 95% probability that the fixed parameter lies in this realized interval","The effect is necessarily large and biologically important","The null hypothesis has a 3% probability of being true"],0,"The interval excludes zero; significance does not itself establish practical importance."]
           ];
           A.forEach(q=>add("A",...q));
           const B=[
